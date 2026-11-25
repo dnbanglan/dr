@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="msapplication-TileImage" content="https://www.drishtirekha.com/wp-content/uploads/2026/07/cropped-icon.png">
     <title>দৃষ্টি রেখা - HD ফটোকার্ড জেনারেটর</title>
-    <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230284c7%27/%3E%3Crect x=%2710%27 y=%2715%27 width=%2744%27 height=%2734%27 rx=%276%27 fill=%27none%27 stroke=%27white%27 stroke-width=%274%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%278%27 fill=%27none%27 stroke=%27white%27 stroke-width=%274%27/%3E%3C/svg%3E">
-    <link id="app-touch-icon" rel="apple-touch-icon" href="">
+    <link id="app-favicon" rel="icon" type="image/png" href="https://www.drishtirekha.com/wp-content/uploads/2026/07/cropped-icon.png">
+    <link id="app-touch-icon" rel="apple-touch-icon" href="https://www.drishtirekha.com/wp-content/uploads/2026/07/cropped-icon.png">
     <style>
         * {
             box-sizing: border-box;
@@ -626,7 +627,7 @@
 
                     <!-- 3. Fixed Topmost Logo Layer (2x Size) -->
                     <div class="logo-container">
-                        <img id="brand-logo-disp" src="https://www.drishtirekha.com/wp-content/uploads/2026/11/dr-rekha-hd-logo.png" alt="Drishti Rekha Logo">
+                        <img id="brand-logo-disp" src="https://raw.githubusercontent.com/dnbanglan/dr/main/dr-rekha-hd-logo.png" alt="Drishti Rekha Logo">
                     </div>
 
                     <!-- 4. White Divider Line -->
@@ -660,7 +661,7 @@
 
                     <!-- 8. Fixed Advertisement Banner Layer -->
                     <div class="ad-banner-frame" id="ad-banner-box">
-                        <img id="ad-img-disp" src="https://www.drishtirekha.com/wp-content/uploads/2026/07/mukti-clinic.jpg" alt="বিজ্ঞাপন ব্যানার">
+                        <img id="ad-img-disp" src="https://raw.githubusercontent.com/dnbanglan/dr/main/mukti-clinic.jpg" alt="বিজ্ঞাপন ব্যানার">
                     </div>
 
                 </div>
@@ -797,9 +798,9 @@
         <div class="brand-manager-grid">
             <div class="brand-card">
                 <h3 style="font-size:15px;color:#38bdf8;">ফটোকার্ড ব্র্যান্ড লোগো</h3>
-                <div class="brand-preview"><img id="brand-logo-preview" src="https://www.drishtirekha.com/wp-content/uploads/2026/11/dr-rekha-hd-logo.png" alt="ব্র্যান্ড লোগো প্রিভিউ"></div>
+                <div class="brand-preview"><img id="brand-logo-preview" src="https://raw.githubusercontent.com/dnbanglan/dr/main/dr-rekha-hd-logo.png" alt="ব্র্যান্ড লোগো প্রিভিউ"></div>
                 <label class="field-label" for="brand-logo-url">লোগোর সরাসরি URL</label>
-                <input type="url" id="brand-logo-url" value="https://www.drishtirekha.com/wp-content/uploads/2026/11/dr-rekha-hd-logo.png" placeholder="https://example.com/logo.png">
+                <input type="url" id="brand-logo-url" value="https://github.com/dnbanglan/dr/blob/main/dr-rekha-hd-logo.png" placeholder="https://example.com/logo.png">
                 <label class="manager-upload"><span>📁 কম্পিউটার থেকে নতুন লোগো আপলোড</span><input type="file" id="brand-logo-file" accept="image/*"></label>
                 <div class="manager-actions">
                     <button type="button" class="manager-primary" id="btn-save-logo">লোগো সংরক্ষণ করুন</button>
@@ -810,18 +811,18 @@
 
             <div class="brand-card">
                 <h3 style="font-size:15px;color:#38bdf8;">অ্যাপ / ফটো আইকন</h3>
-                <div class="brand-preview"><img id="app-icon-preview" alt="অ্যাপ আইকন প্রিভিউ" style="width:96px;height:96px;object-fit:contain;"></div>
+                <div class="brand-preview"><img id="app-icon-preview" src="https://www.drishtirekha.com/wp-content/uploads/2026/07/cropped-icon.png" alt="অ্যাপ আইকন প্রিভিউ" style="width:96px;height:96px;object-fit:contain;"></div>
                 <label class="field-label" for="app-icon-url">অ্যাপ আইকনের সরাসরি URL</label>
-                <input type="url" id="app-icon-url" placeholder="ফাঁকা রাখলে ডিফল্ট ফটো আইকন থাকবে">
+                <input type="url" id="app-icon-url" value="https://www.drishtirekha.com/wp-content/uploads/2026/07/cropped-icon.png" placeholder="অ্যাপ / ফটো আইকনের URL">
                 <label class="manager-upload"><span>📁 কম্পিউটার থেকে অ্যাপ আইকন আপলোড</span><input type="file" id="app-icon-file" accept="image/*"></label>
                 <div class="manager-actions">
                     <button type="button" class="manager-primary" id="btn-save-icon">অ্যাপ আইকন সংরক্ষণ করুন</button>
-                    <button type="button" class="manager-secondary" id="btn-reset-icon">ডিফল্ট ফটো আইকন</button>
+                    <button type="button" class="manager-secondary" id="btn-reset-icon">ডিফল্ট অ্যাপ / ফটো আইকন</button>
                 </div>
                 <p class="manager-status" id="app-icon-status" aria-live="polite"></p>
             </div>
         </div>
-        <p class="manager-note">ডিফল্ট ব্র্যান্ড লোগো: dr-rekha-hd-logo.png। ডিফল্ট অ্যাপ আইকন একটি ক্যামেরা/ফটো আইকন। লোগো ও আইকন IndexedDB-তে এই ব্রাউজার/ডিভাইসে সংরক্ষিত থাকবে।</p>
+        <p class="manager-note">ডিফল্ট ব্র্যান্ড লোগো: GitHub-এর dr-rekha-hd-logo.png। ডিফল্ট অ্যাপ / ফটো আইকন: cropped-icon.png। লোগো ও আইকন IndexedDB-তে এই ব্রাউজার/ডিভাইসে সংরক্ষিত থাকবে।</p>
     </section>
 
 
@@ -957,15 +958,14 @@
         // ==================== IndexedDB persistent asset manager ====================
         const DB_NAME = 'drishtirekha_photocard_assets_v1';
         const DB_VERSION = 1;
-        const DEFAULT_LOGO_URL = 'https://www.drishtirekha.com/wp-content/uploads/2026/11/dr-rekha-hd-logo.png';
-        const DEFAULT_AD_URL = 'https://www.drishtirekha.com/wp-content/uploads/2026/07/mukti-clinic.jpg';
+        const DEFAULT_LOGO_URL = 'https://github.com/dnbanglan/dr/blob/main/dr-rekha-hd-logo.png';
+        const DEFAULT_AD_URL = 'https://github.com/dnbanglan/dr/blob/main/mukti-clinic.jpg';
         const DEFAULT_ADS = [
             { id: 'default-ad-01', name: 'বিজ্ঞাপন 01', desc: 'মুক্তি ক্লিনিক ও ডায়াগনস্টিক সেন্টার', url: DEFAULT_AD_URL, enabled: true, expiry: '' },
             { id: 'default-ad-02', name: 'বিজ্ঞাপন 02', desc: 'মুক্তি ক্লিনিক ও ডায়াগনস্টিক সেন্টার', url: DEFAULT_AD_URL, enabled: true, expiry: '' },
             { id: 'default-ad-03', name: 'বিজ্ঞাপন 03', desc: 'মুক্তি ক্লিনিক ও ডায়াগনস্টিক সেন্টার', url: DEFAULT_AD_URL, enabled: true, expiry: '' }
         ];
-        const DEFAULT_PHOTO_ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0f766e"/><rect x="9" y="14" width="46" height="36" rx="6" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="32" r="9" fill="none" stroke="#fff" stroke-width="4"/><path d="M17 14l4-6h12l4 6" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>';
-        const DEFAULT_PHOTO_ICON = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(DEFAULT_PHOTO_ICON_SVG);
+        const DEFAULT_PHOTO_ICON = 'https://www.drishtirekha.com/wp-content/uploads/2026/07/cropped-icon.png';
         const objectUrlCache = new Map();
         let assetDb = null;
         let managedAds = [];
@@ -1058,19 +1058,37 @@
             return url;
         }
 
+        // GitHub's /blob/ URL serves an HTML preview page, not the image bytes.
+        // Convert it to raw.githubusercontent.com for the preview and HD export.
+        function normalizeImageUrl(src) {
+            if (typeof src !== 'string' || !src.trim()) return '';
+            try {
+                const parsed = new URL(src, document.baseURI);
+                if ((parsed.hostname === 'github.com' || parsed.hostname === 'www.github.com') && parsed.pathname.includes('/blob/')) {
+                    const match = parsed.pathname.match(/^\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/);
+                    if (match) {
+                        const [, owner, repo, branch, filePath] = match;
+                        return `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${filePath}${parsed.search}`;
+                    }
+                }
+                return parsed.href;
+            } catch (_) {
+                return src;
+            }
+        }
+
         function getRecordSrc(record, cacheKey) {
             if (!record) return '';
             if (record.blob instanceof Blob) return cachedBlobUrl(cacheKey, record.blob);
-            return typeof record.url === 'string' ? record.url : '';
+            return typeof record.url === 'string' ? normalizeImageUrl(record.url) : '';
         }
 
         function setImageSource(img, src) {
             if (!img) return;
             if (!src) { img.removeAttribute('src'); return; }
-            // Keep ordinary browser preview available even when a remote host does not send CORS headers.
-            // html2canvas will separately attempt a CORS-safe image request during export.
+            // Use the actual image bytes endpoint for GitHub-hosted assets.
             img.removeAttribute('crossorigin');
-            img.src = src;
+            img.src = normalizeImageUrl(src);
         }
 
         function setManagerStatus(id, message, isError = false) {
@@ -1445,10 +1463,10 @@
         async function resetAppIcon() {
             try {
                 await removeStored('appIcon');
-                document.getElementById('app-icon-url').value = '';
+                document.getElementById('app-icon-url').value = DEFAULT_PHOTO_ICON;
                 document.getElementById('app-icon-file').value = '';
                 applyAppIcon(null);
-                setManagerStatus('app-icon-status', 'ডিফল্ট ফটো/ক্যামেরা আইকন ফিরিয়ে আনা হয়েছে।');
+                setManagerStatus('app-icon-status', 'ডিফল্ট cropped-icon.png অ্যাপ / ফটো আইকন ফিরিয়ে আনা হয়েছে।');
             } catch (err) { setManagerStatus('app-icon-status', 'ডিফল্ট আইকন ফিরিয়ে আনা যায়নি: ' + err.message, true); }
         }
 
@@ -1475,17 +1493,180 @@
             }
         });
 
-        // ==================== HD JPG export ====================
-        async function waitForCardImages() {
-            const images = Array.from(photocard.querySelectorAll('img')).filter(img => img.src);
-            await Promise.all(images.map(img => {
-                if (img.complete) return Promise.resolve();
-                return new Promise(resolve => {
-                    img.addEventListener('load', resolve, { once: true });
-                    img.addEventListener('error', resolve, { once: true });
-                    setTimeout(resolve, 8000);
+        // ==================== HD JPG export (logo + ad safe capture) ====================
+        function waitForImageReady(img, label = 'ছবি') {
+            return new Promise((resolve, reject) => {
+                if (!img || !img.src) {
+                    reject(new Error(label + ' পাওয়া যায়নি।'));
+                    return;
+                }
+                const finish = async () => {
+                    if (!img.naturalWidth || !img.naturalHeight) {
+                        reject(new Error(label + ' লোড হয়নি। ছবির URL পরীক্ষা করুন অথবা ছবিটি কম্পিউটার থেকে আপলোড করুন।'));
+                        return;
+                    }
+                    try {
+                        if (typeof img.decode === 'function') await img.decode();
+                    } catch (_) {
+                        // Some browsers reject decode() even though the image is already drawable.
+                    }
+                    resolve(true);
+                };
+                if (img.complete) {
+                    finish();
+                    return;
+                }
+                const timer = setTimeout(() => reject(new Error(label + ' লোড হতে সময়সীমা অতিক্রম করেছে।')), 15000);
+                img.addEventListener('load', () => { clearTimeout(timer); finish(); }, { once: true });
+                img.addEventListener('error', () => {
+                    clearTimeout(timer);
+                    reject(new Error(label + ' লোড করা যায়নি।'));
+                }, { once: true });
+            });
+        }
+
+        function isCanvasSafeImageSource(src) {
+            if (!src) return false;
+            if (/^(blob:|data:)/i.test(src)) return true;
+            try {
+                const imageUrl = new URL(src, document.baseURI);
+                return imageUrl.origin === window.location.origin;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        // Convert remote images into same-origin-safe Blob URLs before capture.
+        // This is especially important for GitHub: /blob/ HTML links are normalized to raw image URLs.
+        async function prepareCardImagesForExport(hasAd) {
+            const logo = document.getElementById('brand-logo-disp');
+            const adImage = document.getElementById('ad-img-disp');
+            const feature = document.getElementById('feature-img');
+            const checks = [
+                { img: logo, label: 'ব্র্যান্ড লোগো', required: true },
+                { img: feature, label: 'ফিচার ছবি', required: !!(feature && feature.style.display !== 'none' && feature.src) },
+                { img: adImage, label: 'বিজ্ঞাপন ব্যানার', required: hasAd }
+            ];
+            const changed = [];
+
+            try {
+                for (const item of checks) {
+                    if (!item.required) continue;
+                    if (!item.img) throw new Error(item.label + ' ফটোকার্ডে সেট করা নেই।');
+
+                    const originalAttr = item.img.getAttribute('src');
+                    const normalizedSrc = normalizeImageUrl(item.img.currentSrc || item.img.src || originalAttr || '');
+                    if (!normalizedSrc) throw new Error(item.label + ' ফটোকার্ডে সেট করা নেই।');
+
+                    // Keep the visual preview and export source aligned with the normalized URL.
+                    if (item.img.src !== normalizedSrc) item.img.src = normalizedSrc;
+                    await waitForImageReady(item.img, item.label);
+
+                    if (isCanvasSafeImageSource(item.img.currentSrc || item.img.src)) continue;
+
+                    try {
+                        const response = await fetch(normalizedSrc, {
+                            method: 'GET',
+                            mode: 'cors',
+                            credentials: 'omit',
+                            cache: 'no-store'
+                        });
+                        if (!response.ok) throw new Error('HTTP ' + response.status);
+                        const blob = await response.blob();
+                        if (!blob.type || !blob.type.toLowerCase().startsWith('image/')) {
+                            throw new Error('URL থেকে ছবি পাওয়া যায়নি');
+                        }
+                        const localUrl = URL.createObjectURL(blob);
+                        changed.push({ img: item.img, originalSrc: originalAttr, localUrl });
+                        item.img.src = localUrl;
+                        await waitForImageReady(item.img, item.label);
+                    } catch (corsError) {
+                        throw new Error(item.label + ' ডাউনলোডে বাধা হয়েছে। GitHub raw URL বা কম্পিউটার থেকে আপলোড করা ছবি ব্যবহার করুন। বিস্তারিত: ' + (corsError && corsError.message ? corsError.message : 'CORS/নেটওয়ার্ক সমস্যা'));
+                    }
+                }
+            } catch (err) {
+                changed.forEach(item => {
+                    if (item.originalSrc === null) item.img.removeAttribute('src');
+                    else item.img.setAttribute('src', item.originalSrc);
+                    URL.revokeObjectURL(item.localUrl);
                 });
-            }));
+                throw err;
+            }
+
+            return function restoreImageSources() {
+                changed.forEach(item => {
+                    if (item.originalSrc === null) item.img.removeAttribute('src');
+                    else item.img.setAttribute('src', item.originalSrc);
+                    URL.revokeObjectURL(item.localUrl);
+                });
+            };
+        }
+
+        // ==================== Preview-identical HD JPG export ====================
+        // The export uses a DOM clone of the exact visible photocard. No logo/ad layer
+        // is manually repainted, so its scale, crop, position and stacking remain identical.
+        async function waitForCardFonts(doc = document) {
+            try {
+                if (doc.fonts && doc.fonts.ready) await doc.fonts.ready;
+            } catch (_) {
+                // Use the browser's active fallback font if the font loading API is unavailable.
+            }
+        }
+
+        function createPhotocardExportClone(targetHeight) {
+            // Keep the live preview untouched while building a full-size capture copy.
+            const stage = document.createElement('div');
+            stage.className = 'photocard-export-stage';
+            stage.setAttribute('aria-hidden', 'true');
+            Object.assign(stage.style, {
+                position: 'fixed',
+                left: '0',
+                top: '0',
+                width: '1920px',
+                height: `${targetHeight}px`,
+                overflow: 'visible',
+                opacity: '0',
+                pointerEvents: 'none',
+                zIndex: '-2147483647'
+            });
+
+            const clone = photocard.cloneNode(true);
+            clone.classList.add('photocard-export-copy');
+            clone.style.position = 'relative';
+            clone.style.left = '0';
+            clone.style.top = '0';
+            clone.style.width = '1920px';
+            clone.style.height = `${targetHeight}px`;
+            clone.style.transform = 'none';
+            clone.style.margin = '0';
+            clone.style.opacity = '1';
+
+            // Use the exact source currently shown by the live preview (including
+            // temporary same-origin Blob URLs prepared for CORS-safe export).
+            const liveImages = Array.from(photocard.querySelectorAll('img'));
+            const copyImages = Array.from(clone.querySelectorAll('img'));
+            copyImages.forEach((copyImage, index) => {
+                const liveImage = liveImages[index];
+                if (!liveImage) return;
+                const exactSource = liveImage.currentSrc || liveImage.src;
+                if (exactSource) copyImage.src = exactSource;
+                copyImage.style.display = liveImage.style.display;
+                copyImage.style.opacity = liveImage.style.opacity;
+                copyImage.style.transform = liveImage.style.transform;
+            });
+
+            stage.appendChild(clone);
+            document.body.appendChild(stage);
+            return { stage, clone };
+        }
+
+        async function ensureExportCloneImagesReady(clone) {
+            const images = Array.from(clone.querySelectorAll('img'));
+            for (const img of images) {
+                const display = window.getComputedStyle(img).display;
+                if (display === 'none' || !img.src) continue;
+                await waitForImageReady(img, img.alt || 'ফটোকার্ডের ছবি');
+            }
         }
 
         downloadBtn.addEventListener('click', async () => {
@@ -1493,27 +1674,70 @@
                 alert('HD ডাউনলোড লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।');
                 return;
             }
-            downloadBtn.textContent = 'ডাউনলোড তৈরি হচ্ছে...';
+
+            downloadBtn.textContent = 'প্রিভিউয়ের সঙ্গে মিলিয়ে HD JPG তৈরি হচ্ছে...';
             downloadBtn.disabled = true;
             const hasAd = toggleAd.checked;
             const targetHeight = hasAd ? 1920 : 1642;
-            const currentTransform = photocard.style.transform;
+            let restoreImageSources = null;
+            let exportStage = null;
+
             try {
-                await waitForCardImages();
-                photocard.style.transform = 'none';
-                const canvas = await html2canvas(photocard, {
+                // First make all required remote images safe for canvas export.
+                restoreImageSources = await prepareCardImagesForExport(hasAd);
+                await waitForCardFonts(document);
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+                // Capture an exact DOM copy rather than rebuilding any part of the design.
+                const capture = createPhotocardExportClone(targetHeight);
+                exportStage = capture.stage;
+                await ensureExportCloneImagesReady(capture.clone);
+                await waitForCardFonts(document);
+
+                const canvas = await html2canvas(capture.clone, {
                     width: 1920,
                     height: targetHeight,
                     scale: 1,
                     useCORS: true,
                     allowTaint: false,
                     backgroundColor: '#006D17',
-                    imageTimeout: 15000
+                    imageTimeout: 20000,
+                    logging: false,
+                    windowWidth: Math.max(window.innerWidth || 0, 1920),
+                    windowHeight: Math.max(window.innerHeight || 0, targetHeight),
+                    scrollX: 0,
+                    scrollY: 0,
+                    onclone: async clonedDocument => {
+                        const clonedCard = clonedDocument.querySelector('.photocard-export-copy');
+                        if (!clonedCard) throw new Error('ফটোকার্ডের এক্সপোর্ট কপি তৈরি হয়নি।');
+                        clonedCard.style.position = 'relative';
+                        clonedCard.style.left = '0';
+                        clonedCard.style.top = '0';
+                        clonedCard.style.width = '1920px';
+                        clonedCard.style.height = `${targetHeight}px`;
+                        clonedCard.style.transform = 'none';
+                        clonedCard.style.opacity = '1';
+                        await waitForCardFonts(clonedDocument);
+                        const cloneImages = Array.from(clonedCard.querySelectorAll('img'));
+                        for (const img of cloneImages) {
+                            const display = clonedDocument.defaultView.getComputedStyle(img).display;
+                            if (display === 'none' || !img.src) continue;
+                            await waitForImageReady(img, img.alt || 'ফটোকার্ডের ছবি');
+                        }
+                    }
                 });
-                photocard.style.transform = currentTransform;
+
+                if (!canvas || canvas.width !== 1920 || canvas.height !== targetHeight) {
+                    throw new Error('ফটোকার্ডের নির্ধারিত মাপ পাওয়া যায়নি। প্রত্যাশিত মাপ ১৯২০ × ' + targetHeight + ' পিক্সেল।');
+                }
+
+                // Logo and advertisement stay in their original DOM layers. This means
+                // the downloaded image follows the preview's exact CSS placement/order.
                 const blob = await new Promise((resolve, reject) => {
-                    canvas.toBlob(result => result ? resolve(result) : reject(new Error('JPG তৈরি করা যায়নি')), 'image/jpeg', 0.98);
+                    canvas.toBlob(result => result ? resolve(result) : reject(new Error('JPG তৈরি করা যায়নি।')), 'image/jpeg', 0.98);
                 });
+                if (!blob || !blob.size) throw new Error('ফটোকার্ড JPG ফাইল খালি তৈরি হয়েছে।');
+
                 const objectUrl = URL.createObjectURL(blob);
                 const link = document.createElement('a');
                 link.download = `DrishtiRekha_Photocard_${Date.now()}.jpg`;
@@ -1521,12 +1745,15 @@
                 document.body.appendChild(link);
                 link.click();
                 link.remove();
-                setTimeout(() => URL.revokeObjectURL(objectUrl), 2000);
+                setTimeout(() => URL.revokeObjectURL(objectUrl), 15000);
             } catch (err) {
-                console.error(err);
-                alert('ফটোকার্ড ডাউনলোড করা যায়নি। অনলাইন লোগো/বিজ্ঞাপনের ছবির সার্ভারে CORS অনুমতি না থাকলে সরাসরি ছবি আপলোড করে ব্যবহার করুন।');
+                console.error('Photocard export error:', err);
+                alert('প্রিভিউয়ের মতো সম্পূর্ণ ফটোকার্ড ডাউনলোড করা যায়নি।\n\n' +
+                    (err && err.message ? err.message : 'ছবি তৈরি করতে সমস্যা হয়েছে।') +
+                    '\n\nলোগো, বিজ্ঞাপন ও ফিচার ছবির URL সচল আছে কি না দেখুন। অনলাইন ছবির CORS বাধা থাকলে একই ছবি কম্পিউটার থেকে আপলোড করে সংরক্ষণ করুন।');
             } finally {
-                photocard.style.transform = currentTransform;
+                if (exportStage) exportStage.remove();
+                if (restoreImageSources) restoreImageSources();
                 downloadBtn.textContent = 'ফটোকার্ড ডাউনলোড করুন (HD JPG)';
                 downloadBtn.disabled = false;
             }
@@ -1544,7 +1771,27 @@
             try {
                 const savedAds = await readStored('ads');
                 if (Array.isArray(savedAds)) {
-                    managedAds = savedAds;
+                    const defaultIds = new Set(DEFAULT_ADS.map(item => item.id));
+                    const customAds = savedAds.filter(ad => !defaultIds.has(ad.id));
+                    const refreshedDefaults = DEFAULT_ADS.map(def => {
+                        const saved = savedAds.find(ad => ad.id === def.id) || {};
+                        const merged = {
+                            ...def,
+                            enabled: saved.enabled !== undefined ? saved.enabled : def.enabled,
+                            expiry: saved.expiry || '',
+                            // Keep the names and target GitHub image from the updated built-in defaults.
+                            name: def.name,
+                            desc: def.desc,
+                            url: def.url
+                        };
+                        // The requested three defaults are URL-based banners, not old uploaded blobs.
+                        delete merged.blob;
+                        delete merged.fileName;
+                        delete merged.mimeType;
+                        return merged;
+                    });
+                    managedAds = refreshedDefaults.concat(customAds);
+                    await writeStored('ads', managedAds);
                 } else {
                     managedAds = DEFAULT_ADS.map(item => ({ ...item }));
                     await writeStored('ads', managedAds);
@@ -1560,7 +1807,11 @@
             }
 
             try {
-                const logo = await readStored('brandLogo');
+                let logo = await readStored('brandLogo');
+                if (logo && logo.url === 'https://www.drishtirekha.com/wp-content/uploads/2026/11/dr-rekha-hd-logo.png') {
+                    logo = { url: DEFAULT_LOGO_URL, type: 'url' };
+                    await writeStored('brandLogo', logo);
+                }
                 if (logo) {
                     applyBrandLogo(logo);
                     if (logo.url) document.getElementById('brand-logo-url').value = logo.url;
@@ -1572,6 +1823,8 @@
                 const icon = await readStored('appIcon');
                 applyAppIcon(icon || null);
                 if (icon && icon.url) document.getElementById('app-icon-url').value = icon.url;
+                else if (icon) document.getElementById('app-icon-url').value = '';
+                else document.getElementById('app-icon-url').value = DEFAULT_PHOTO_ICON;
             } catch (err) {
                 console.warn('Could not initialize branding', err);
                 applyBrandLogo({ url: DEFAULT_LOGO_URL, type: 'url' });
