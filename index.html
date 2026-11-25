@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>দৃষ্টি রেখা - HD ফটোকার্ড জেনারেটর</title>
+    <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230284c7%27/%3E%3Crect x=%2710%27 y=%2715%27 width=%2744%27 height=%2734%27 rx=%276%27 fill=%27none%27 stroke=%27white%27 stroke-width=%274%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%278%27 fill=%27none%27 stroke=%27white%27 stroke-width=%274%27/%3E%3C/svg%3E">
+    <link id="app-touch-icon" rel="apple-touch-icon" href="">
     <style>
         * {
             box-sizing: border-box;
@@ -410,6 +412,190 @@
                 max-width: 100%;
             }
         }
+
+
+        /* Main tool navigation and manager panels */
+        .top-tabs {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 0 16px;
+        }
+        .top-tab {
+            border: 1px solid #475569;
+            border-radius: 8px;
+            padding: 10px 16px;
+            color: #cbd5e1;
+            background: #1e293b;
+            cursor: pointer;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            transition: .2s ease;
+        }
+        .top-tab:hover { background: #334155; color: #fff; }
+        .top-tab.active {
+            color: #fff;
+            background: #0f766e;
+            border-color: #14b8a6;
+        }
+        .manager-page {
+            width: 100%;
+            max-width: 1400px;
+            background: #1a2233;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.45);
+            padding: 22px;
+        }
+        .manager-page h2 {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
+        .manager-intro {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+        .manager-form {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 9px;
+            padding: 16px;
+            margin: 14px 0 18px;
+        }
+        .manager-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .manager-form input[type="text"],
+        .manager-form input[type="url"],
+        .manager-form input[type="date"] {
+            width: 100%;
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            background: #1e293b;
+            color: #fff;
+            font: inherit;
+            font-size: 13px;
+        }
+        .manager-form label.field-label {
+            display: block;
+            color: #cbd5e1;
+            font-size: 12px;
+            margin: 0 0 6px;
+        }
+        .manager-upload {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            min-height: 40px;
+            padding: 9px 12px;
+            border: 1px dashed #64748b;
+            border-radius: 6px;
+            color: #cbd5e1;
+            background: #1e293b;
+            cursor: pointer;
+            font-size: 12px;
+            text-align: center;
+        }
+        .manager-upload:hover { border-color: #38bdf8; color: #fff; }
+        .manager-upload input[type="file"] { display: none; }
+        .manager-primary, .manager-secondary, .manager-danger {
+            border: 0;
+            border-radius: 7px;
+            padding: 10px 14px;
+            cursor: pointer;
+            color: white;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .manager-primary { background: #0d9488; }
+        .manager-primary:hover { background: #0f766e; }
+        .manager-secondary { background: #334155; }
+        .manager-secondary:hover { background: #475569; }
+        .manager-danger { background: #991b1b; }
+        .manager-danger:hover { background: #b91c1c; }
+        .manager-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+        .manager-status {
+            min-height: 20px;
+            margin-top: 10px;
+            color: #86efac;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        .ad-manager-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+        }
+        .ad-manager-card {
+            min-width: 0;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 9px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .ad-manager-card img {
+            display: block;
+            width: 100%;
+            height: 130px;
+            object-fit: contain;
+            background: #020617;
+            border-radius: 6px;
+        }
+        .ad-manager-card .ad-name { color: #fbbf24; font-weight: 700; font-size: 13px; overflow-wrap: anywhere; }
+        .ad-manager-card .ad-desc { color: #cbd5e1; font-size: 11px; overflow-wrap: anywhere; }
+        .ad-manager-card .ad-url { color: #60a5fa; font-size: 10px; overflow-wrap: anywhere; }
+        .ad-manager-card input[type="date"] {
+            width: 100%; padding: 7px; border: 1px solid #334155; border-radius: 5px;
+            background: #1e293b; color: #fff; font: inherit; font-size: 11px;
+        }
+        .ad-card-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .ad-card-row label { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 11px; }
+        .ad-card-actions { display: flex; gap: 7px; margin-top: auto; }
+        .ad-card-actions button { flex: 1; padding: 7px 8px; border-radius: 5px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; cursor: pointer; font-size: 11px; }
+        .ad-card-actions button.delete { color: #fca5a5; background: #450a0a; border-color: #7f1d1d; flex: 0 0 40px; }
+        .brand-manager-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .brand-card { min-width: 0; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 16px; }
+        .brand-preview {
+            min-height: 145px; display: flex; align-items: center; justify-content: center;
+            margin: 12px 0; padding: 12px; border-radius: 8px; border: 1px dashed #475569; background: #020617;
+        }
+        .brand-preview img { max-width: 100%; max-height: 125px; object-fit: contain; }
+        .brand-card input[type="text"], .brand-card input[type="url"] {
+            width: 100%; padding: 10px; border: 1px solid #475569; border-radius: 6px;
+            background: #1e293b; color: #fff; font: inherit; font-size: 12px; margin: 7px 0 10px;
+        }
+        .manager-note { color: #fbbf24; font-size: 11px; line-height: 1.6; margin-top: 12px; }
+        .empty-manager { color: #94a3b8; text-align: center; border: 1px dashed #475569; padding: 24px; border-radius: 8px; font-size: 13px; }
+        @media (max-width: 950px) {
+            .manager-page { padding: 15px; }
+            .ad-manager-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 620px) {
+            body { padding: 10px; }
+            h1 { font-size: 20px; }
+            .top-tabs { gap: 6px; }
+            .top-tab { flex: 1 1 100%; font-size: 13px; }
+            .manager-form-grid, .brand-manager-grid, .ad-manager-grid { grid-template-columns: 1fr; }
+            .manager-page { padding: 12px; }
+        }
+
     </style>
     <!-- HTML2Canvas Library for HD Export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -418,7 +604,13 @@
 
     <h1>দৃষ্টি রেখা (Drishti Rekha) - ফটোকার্ড জেনারেটর HD</h1>
 
-    <div class="main-wrapper">
+    <div class="top-tabs" role="tablist" aria-label="ফটোকার্ড ব্যবস্থাপনা">
+        <button type="button" class="top-tab active" id="tabbtn-photocard" onclick="switchMainTab('photocard')">১. ফটোকার্ড</button>
+        <button type="button" class="top-tab" id="tabbtn-admanager" onclick="switchMainTab('admanager')">২. বিজ্ঞাপন ম্যানেজার</button>
+        <button type="button" class="top-tab" id="tabbtn-brandmanager" onclick="switchMainTab('brandmanager')">৩. ব্র্যান্ড লোগো ও অ্যাপ আইকন</button>
+    </div>
+
+    <div class="main-wrapper" id="tab-photocard">
         <!-- Preview Canvas Panel -->
         <div class="preview-container">
             <div class="card-scaler-box" id="scaler-box">
@@ -434,7 +626,7 @@
 
                     <!-- 3. Fixed Topmost Logo Layer (2x Size) -->
                     <div class="logo-container">
-                        <img src="https://github.com/dnbanglan/dr/blob/main/dr-rekha-hd-logo.png" alt="Drishti Rekha Logo">
+                        <img id="brand-logo-disp" src="https://www.drishtirekha.com/wp-content/uploads/2026/11/dr-rekha-hd-logo.png" alt="Drishti Rekha Logo">
                     </div>
 
                     <!-- 4. White Divider Line -->
@@ -468,7 +660,7 @@
 
                     <!-- 8. Fixed Advertisement Banner Layer -->
                     <div class="ad-banner-frame" id="ad-banner-box">
-                        <img id="ad-img-disp" src="https://github.com/dnbanglan/dr/blob/main/mukti-clinic.jpg" alt="Mukti Clinic Ad">
+                        <img id="ad-img-disp" src="https://www.drishtirekha.com/wp-content/uploads/2026/07/mukti-clinic.jpg" alt="বিজ্ঞাপন ব্যানার">
                     </div>
 
                 </div>
@@ -539,9 +731,11 @@
                 </label>
                 <br>
                 <label>বিজ্ঞাপন ব্যানার পরিবর্তন (Cycle):</label>
-                <select id="ad-cycle-select">
-                    <option value="https://www.drishtirekha.com/wp-content/uploads/2026/07/mukti-clinic.jpg">বিজ্ঞাপন ব্যানার ০১ - মুক্তি ক্লিনিক ও ডায়াগনস্টিক সেন্টার</option>
+                <select id="ad-cycle-select" aria-label="সংরক্ষিত বিজ্ঞাপন নির্বাচন">
+                    <option value="">বিজ্ঞাপন লোড হচ্ছে...</option>
                 </select>
+                <button type="button" class="btn-today" id="btn-next-ad" style="width:100%;margin-top:4px;">পরবর্তী বিজ্ঞাপনসহ নতুন ফটোকার্ড তৈরি</button>
+                <p style="font-size:11px;color:#94a3b8;line-height:1.5;">নতুন ফটোকার্ড তৈরির সময় চালু বিজ্ঞাপনগুলো ধারাবাহিকভাবে ঘুরবে। বিজ্ঞাপন যোগ, বন্ধ/চালু, মেয়াদ ও মুছে ফেলার কাজ বিজ্ঞাপন ম্যানেজার থেকে হবে।</p>
             </div>
 
             <!-- Export Button -->
@@ -549,74 +743,154 @@
         </div>
     </div>
 
+    <!-- Advertisement Manager -->
+    <section class="manager-page" id="tab-admanager" style="display:none;">
+        <h2>লোকাল এড ম্যানেজার ও ব্যানার আপলোড</h2>
+        <p class="manager-intro">একাধিক বিজ্ঞাপন ছবি কম্পিউটার থেকে আপলোড অথবা সরাসরি ছবির লিংক দিয়ে যুক্ত করুন। চালু বিজ্ঞাপনগুলো ফটোকার্ডের নিচের ব্যানার অংশে ধারাবাহিকভাবে দেখানো হবে। বন্ধ করা বা মেয়াদোত্তীর্ণ বিজ্ঞাপন রোটেশনে আসবে না।</p>
+
+        <div class="manager-form">
+            <h3 style="color:#fbbf24;font-size:14px;margin-bottom:12px;">নতুন বিজ্ঞাপন যুক্ত করুন</h3>
+            <div class="manager-form-grid">
+                <div>
+                    <label class="field-label" for="new-ad-name">বিজ্ঞাপনের নাম *</label>
+                    <input type="text" id="new-ad-name" placeholder="যেমন: বিজ্ঞাপন ০৪ - প্রতিষ্ঠানের নাম">
+                </div>
+                <div>
+                    <label class="field-label" for="new-ad-desc">বিবরণ / যোগাযোগ (ঐচ্ছিক)</label>
+                    <input type="text" id="new-ad-desc" placeholder="বিজ্ঞাপনের সংক্ষিপ্ত বিবরণ">
+                </div>
+                <div>
+                    <label class="field-label">কম্পিউটার থেকে ব্যানার আপলোড</label>
+                    <label class="manager-upload"><span>📁 ছবি নির্বাচন করুন</span><input type="file" id="new-ad-file" accept="image/*"></label>
+                </div>
+                <div>
+                    <label class="field-label" for="new-ad-url">অথবা ছবির সরাসরি URL</label>
+                    <input type="url" id="new-ad-url" placeholder="https://example.com/banner.jpg">
+                </div>
+                <div>
+                    <label class="field-label" for="new-ad-expiry">মেয়াদ শেষের তারিখ (ঐচ্ছিক)</label>
+                    <input type="date" id="new-ad-expiry">
+                </div>
+            </div>
+            <div class="manager-actions">
+                <button type="button" class="manager-primary" id="btn-add-ad">বিজ্ঞাপন সংরক্ষণ ও রোটেশনে যুক্ত করুন</button>
+                <button type="button" class="manager-secondary" id="btn-restore-ads">ডিফল্ট ৩টি বিজ্ঞাপন ফিরিয়ে আনুন</button>
+            </div>
+            <p class="manager-status" id="ad-manager-status" aria-live="polite"></p>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 12px;">
+            <h3 style="font-size:15px;color:#e2e8f0;">সংরক্ষিত বিজ্ঞাপন তালিকা</h3>
+            <span id="ad-manager-count" style="font-size:12px;color:#fbbf24;">লোড হচ্ছে...</span>
+        </div>
+        <div class="ad-manager-grid" id="managed-ad-list">
+            <div class="empty-manager">বিজ্ঞাপন তালিকা লোড হচ্ছে...</div>
+        </div>
+        <p class="manager-note">সংরক্ষণ: আপলোড করা ছবিগুলো IndexedDB-তে এই ব্রাউজার/ডিভাইসে রাখা হবে। ব্রাউজারের ডেটা মুছে ফেললে বা অন্য ডিভাইসে খুললে এগুলো স্বয়ংক্রিয়ভাবে স্থানান্তর হবে না। ওয়েবসাইটের সার্ভারে সবার জন্য স্থায়ী সংরক্ষণ করতে সার্ভার/API সংযোগ প্রয়োজন। অনলাইন URL-এর ছবি ডাউনলোডে দেখানোর জন্য ছবির হোস্টে CORS অনুমতি থাকতে হবে; নিশ্চিত ফলের জন্য ছবি সরাসরি আপলোড করুন।</p>
+    </section>
+
+    <!-- Brand Logo and App Icon Manager -->
+    <section class="manager-page" id="tab-brandmanager" style="display:none;">
+        <h2>ব্র্যান্ড লোগো ও অ্যাপ আইকন ম্যানেজার</h2>
+        <p class="manager-intro">এখান থেকে ফটোকার্ডে ব্যবহৃত ব্র্যান্ড লোগো এবং ব্রাউজার ট্যাব/মোবাইল শর্টকাটের অ্যাপ আইকন পরিবর্তন করুন। সংরক্ষিত ব্র্যান্ড লোগো ফটোকার্ডের লোগো স্থানে সঙ্গে সঙ্গে দেখা যাবে।</p>
+
+        <div class="brand-manager-grid">
+            <div class="brand-card">
+                <h3 style="font-size:15px;color:#38bdf8;">ফটোকার্ড ব্র্যান্ড লোগো</h3>
+                <div class="brand-preview"><img id="brand-logo-preview" src="https://www.drishtirekha.com/wp-content/uploads/2026/11/dr-rekha-hd-logo.png" alt="ব্র্যান্ড লোগো প্রিভিউ"></div>
+                <label class="field-label" for="brand-logo-url">লোগোর সরাসরি URL</label>
+                <input type="url" id="brand-logo-url" value="https://www.drishtirekha.com/wp-content/uploads/2026/11/dr-rekha-hd-logo.png" placeholder="https://example.com/logo.png">
+                <label class="manager-upload"><span>📁 কম্পিউটার থেকে নতুন লোগো আপলোড</span><input type="file" id="brand-logo-file" accept="image/*"></label>
+                <div class="manager-actions">
+                    <button type="button" class="manager-primary" id="btn-save-logo">লোগো সংরক্ষণ করুন</button>
+                    <button type="button" class="manager-secondary" id="btn-reset-logo">ডিফল্ট লোগো ফিরিয়ে আনুন</button>
+                </div>
+                <p class="manager-status" id="brand-logo-status" aria-live="polite"></p>
+            </div>
+
+            <div class="brand-card">
+                <h3 style="font-size:15px;color:#38bdf8;">অ্যাপ / ফটো আইকন</h3>
+                <div class="brand-preview"><img id="app-icon-preview" alt="অ্যাপ আইকন প্রিভিউ" style="width:96px;height:96px;object-fit:contain;"></div>
+                <label class="field-label" for="app-icon-url">অ্যাপ আইকনের সরাসরি URL</label>
+                <input type="url" id="app-icon-url" placeholder="ফাঁকা রাখলে ডিফল্ট ফটো আইকন থাকবে">
+                <label class="manager-upload"><span>📁 কম্পিউটার থেকে অ্যাপ আইকন আপলোড</span><input type="file" id="app-icon-file" accept="image/*"></label>
+                <div class="manager-actions">
+                    <button type="button" class="manager-primary" id="btn-save-icon">অ্যাপ আইকন সংরক্ষণ করুন</button>
+                    <button type="button" class="manager-secondary" id="btn-reset-icon">ডিফল্ট ফটো আইকন</button>
+                </div>
+                <p class="manager-status" id="app-icon-status" aria-live="polite"></p>
+            </div>
+        </div>
+        <p class="manager-note">ডিফল্ট ব্র্যান্ড লোগো: dr-rekha-hd-logo.png। ডিফল্ট অ্যাপ আইকন একটি ক্যামেরা/ফটো আইকন। লোগো ও আইকন IndexedDB-তে এই ব্রাউজার/ডিভাইসে সংরক্ষিত থাকবে।</p>
+    </section>
+
+
     <script>
-        // DOM Elements
+        // ==================== Existing photo-card controls ====================
         const photocard = document.getElementById('photocard');
         const scalerBox = document.getElementById('scaler-box');
-
         const imgInput = document.getElementById('img-input');
         const featureImg = document.getElementById('feature-img');
         const placeholderTxt = document.getElementById('placeholder-txt');
         const imgScale = document.getElementById('img-scale');
         const imgPanX = document.getElementById('img-pan-x');
         const imgPanY = document.getElementById('img-pan-y');
-
         const datePicker = document.getElementById('date-picker');
         const cardDateDisp = document.getElementById('card-date-disp');
         const btnAutoDate = document.getElementById('btn-auto-date');
-
         const headlineInput = document.getElementById('headline-input');
         const cardHeadlineDisp = document.getElementById('card-headline-disp');
         const fontSizeInput = document.getElementById('font-size');
         const sideMarginInput = document.getElementById('side-margin');
-
         const toggleComment = document.getElementById('toggle-comment');
         const commentBox = document.getElementById('comment-box');
-
         const toggleAd = document.getElementById('toggle-ad');
         const adBannerBox = document.getElementById('ad-banner-box');
         const adImgDisp = document.getElementById('ad-img-disp');
         const adCycleSelect = document.getElementById('ad-cycle-select');
-
         const downloadBtn = document.getElementById('download-btn');
 
-        // Layout Updater
+        // ==================== Tabs ====================
+        function switchMainTab(tabId) {
+            const ids = ['photocard', 'admanager', 'brandmanager'];
+            ids.forEach(id => {
+                const section = document.getElementById(id === 'photocard' ? 'tab-photocard' : 'tab-' + id);
+                if (section) section.style.display = id === tabId ? (id === 'photocard' ? 'flex' : 'block') : 'none';
+                const btn = document.getElementById('tabbtn-' + id);
+                if (btn) btn.classList.toggle('active', id === tabId);
+            });
+            if (tabId === 'photocard') updateScale();
+        }
+        window.switchMainTab = switchMainTab;
+
+        // ==================== Photo-card layout and date ====================
         function refreshCardLayout() {
             const hasAd = toggleAd.checked;
             const currentHeight = hasAd ? 1920 : 1642;
-
             photocard.style.height = `${currentHeight}px`;
             adBannerBox.style.display = hasAd ? 'block' : 'none';
-
-            // Aspect ratio calculation for scaling container
             scalerBox.style.paddingTop = `${(currentHeight / 1920) * 100}%`;
-            
             updateScale();
         }
 
         function updateScale() {
             const wrapperWidth = scalerBox.clientWidth;
+            if (!wrapperWidth) return;
             const scale = wrapperWidth / 1920;
             photocard.style.transform = `scale(${scale})`;
         }
-
         window.addEventListener('resize', updateScale);
 
-        // Date Helpers
         function toBanglaNum(str) {
             const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-            return String(str).replace(/[0-9]/g, digit => banglaDigits[digit]);
+            return String(str).replace(/[0-9]/g, digit => banglaDigits[Number(digit)]);
         }
 
         function formatBanglaDate(date) {
-            const months = [
-                'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
-                'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
-            ];
+            const months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
             const day = toBanglaNum(String(date.getDate()).padStart(2, '0'));
             const month = months[date.getMonth()];
             const year = toBanglaNum(String(date.getFullYear()));
-
             return `${day} ${month} ${year}`;
         }
 
@@ -625,119 +899,695 @@
             const y = today.getFullYear();
             const m = String(today.getMonth() + 1).padStart(2, '0');
             const d = String(today.getDate()).padStart(2, '0');
-            
             datePicker.value = `${y}-${m}-${d}`;
             cardDateDisp.textContent = formatBanglaDate(today);
         }
-
         btnAutoDate.addEventListener('click', setTodayDate);
         datePicker.addEventListener('change', (e) => {
-            if (e.target.value) {
-                const parts = e.target.value.split('-');
-                const selectedDate = new Date(parts[0], parts[1] - 1, parts[2]);
-                cardDateDisp.textContent = formatBanglaDate(selectedDate);
-            }
+            if (!e.target.value) return;
+            const [year, month, day] = e.target.value.split('-').map(Number);
+            cardDateDisp.textContent = formatBanglaDate(new Date(year, month - 1, day));
         });
 
-        // Feature Image Handlers
         imgInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                    featureImg.src = event.target.result;
-                    featureImg.style.display = 'block';
-                    placeholderTxt.style.display = 'none';
-                };
-                reader.readAsDataURL(file);
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                alert('একটি বৈধ ছবি ফাইল নির্বাচন করুন।');
+                imgInput.value = '';
+                return;
             }
+            const reader = new FileReader();
+            reader.onerror = () => alert('ছবিটি পড়া যায়নি। আবার চেষ্টা করুন।');
+            reader.onload = (event) => {
+                featureImg.src = event.target.result;
+                featureImg.style.display = 'block';
+                placeholderTxt.style.display = 'none';
+                applyImgTransform();
+            };
+            reader.readAsDataURL(file);
         });
 
         function applyImgTransform() {
-            const s = imgScale.value;
-            const x = imgPanX.value;
-            const y = imgPanY.value;
-            featureImg.style.transform = `scale(${s}) translate(${x}px, ${y}px)`;
+            featureImg.style.transform = `scale(${imgScale.value}) translate(${imgPanX.value}px, ${imgPanY.value}px)`;
         }
-
         imgScale.addEventListener('input', applyImgTransform);
         imgPanX.addEventListener('input', applyImgTransform);
         imgPanY.addEventListener('input', applyImgTransform);
-
         document.getElementById('reset-scale').addEventListener('click', () => { imgScale.value = 1; applyImgTransform(); });
         document.getElementById('reset-pan-x').addEventListener('click', () => { imgPanX.value = 0; applyImgTransform(); });
         document.getElementById('reset-pan-y').addEventListener('click', () => { imgPanY.value = 0; applyImgTransform(); });
 
-        // Auto Balanced 2-line Headline Handler
         function updateHeadline() {
             const text = headlineInput.value.trim();
             const fSize = Number(fontSizeInput.value);
             const margin = Number(sideMarginInput.value);
-
             const container = document.querySelector('.headline-wrapper');
             container.style.paddingLeft = `${margin}px`;
             container.style.paddingRight = `${margin}px`;
-
             cardHeadlineDisp.style.fontSize = `${fSize}px`;
             cardHeadlineDisp.textContent = text;
         }
-
         headlineInput.addEventListener('input', updateHeadline);
         fontSizeInput.addEventListener('input', updateHeadline);
         sideMarginInput.addEventListener('input', updateHeadline);
-
-        // Toggles & Ad Cycle
-        toggleComment.addEventListener('change', (e) => {
-            commentBox.style.display = e.target.checked ? 'flex' : 'none';
-        });
-
+        toggleComment.addEventListener('change', (e) => { commentBox.style.display = e.target.checked ? 'flex' : 'none'; });
         toggleAd.addEventListener('change', refreshCardLayout);
 
-        adCycleSelect.addEventListener('change', (e) => {
-            adImgDisp.src = e.target.value;
+        // ==================== IndexedDB persistent asset manager ====================
+        const DB_NAME = 'drishtirekha_photocard_assets_v1';
+        const DB_VERSION = 1;
+        const DEFAULT_LOGO_URL = 'https://www.drishtirekha.com/wp-content/uploads/2026/11/dr-rekha-hd-logo.png';
+        const DEFAULT_AD_URL = 'https://www.drishtirekha.com/wp-content/uploads/2026/07/mukti-clinic.jpg';
+        const DEFAULT_ADS = [
+            { id: 'default-ad-01', name: 'বিজ্ঞাপন 01', desc: 'মুক্তি ক্লিনিক ও ডায়াগনস্টিক সেন্টার', url: DEFAULT_AD_URL, enabled: true, expiry: '' },
+            { id: 'default-ad-02', name: 'বিজ্ঞাপন 02', desc: 'মুক্তি ক্লিনিক ও ডায়াগনস্টিক সেন্টার', url: DEFAULT_AD_URL, enabled: true, expiry: '' },
+            { id: 'default-ad-03', name: 'বিজ্ঞাপন 03', desc: 'মুক্তি ক্লিনিক ও ডায়াগনস্টিক সেন্টার', url: DEFAULT_AD_URL, enabled: true, expiry: '' }
+        ];
+        const DEFAULT_PHOTO_ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0f766e"/><rect x="9" y="14" width="46" height="36" rx="6" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="32" r="9" fill="none" stroke="#fff" stroke-width="4"/><path d="M17 14l4-6h12l4 6" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>';
+        const DEFAULT_PHOTO_ICON = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(DEFAULT_PHOTO_ICON_SVG);
+        const objectUrlCache = new Map();
+        let assetDb = null;
+        let managedAds = [];
+        let currentAdId = null;
+        let firstCardCreated = false;
+
+        function openAssetDB() {
+            return new Promise((resolve, reject) => {
+                if (!('indexedDB' in window)) { reject(new Error('IndexedDB is not supported')); return; }
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onupgradeneeded = () => {
+                    const db = request.result;
+                    if (!db.objectStoreNames.contains('settings')) db.createObjectStore('settings', { keyPath: 'key' });
+                };
+                request.onsuccess = () => { assetDb = request.result; resolve(assetDb); };
+                request.onerror = () => reject(request.error || new Error('Database open failed'));
+                request.onblocked = () => reject(new Error('Database upgrade is blocked'));
+            });
+        }
+
+        function dbGet(key) {
+            return new Promise((resolve, reject) => {
+                if (!assetDb) { reject(new Error('Database is not ready')); return; }
+                const tx = assetDb.transaction('settings', 'readonly');
+                const request = tx.objectStore('settings').get(key);
+                request.onsuccess = () => resolve(request.result ? request.result.value : undefined);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function dbSet(key, value) {
+            return new Promise((resolve, reject) => {
+                if (!assetDb) { reject(new Error('Database is not ready')); return; }
+                const tx = assetDb.transaction('settings', 'readwrite');
+                tx.objectStore('settings').put({ key, value });
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => reject(tx.error || new Error('Save failed'));
+                tx.onabort = () => reject(tx.error || new Error('Save aborted'));
+            });
+        }
+
+        function dbRemove(key) {
+            return new Promise((resolve, reject) => {
+                if (!assetDb) { reject(new Error('Database is not ready')); return; }
+                const tx = assetDb.transaction('settings', 'readwrite');
+                tx.objectStore('settings').delete(key);
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => reject(tx.error || new Error('Delete failed'));
+            });
+        }
+
+        async function readStored(key) {
+            if (assetDb) return await dbGet(key);
+            try { return JSON.parse(localStorage.getItem('drrekha_' + key) || 'null'); }
+            catch (_) { return null; }
+        }
+
+        async function writeStored(key, value) {
+            if (assetDb) return await dbSet(key, value);
+            if (value && (value.blob instanceof Blob || (Array.isArray(value) && value.some(x => x && x.blob instanceof Blob)))) {
+                throw new Error('IndexedDB unavailable; uploaded file cannot be stored safely in localStorage.');
+            }
+            localStorage.setItem('drrekha_' + key, JSON.stringify(value));
+            return true;
+        }
+
+        async function removeStored(key) {
+            if (assetDb) return await dbRemove(key);
+            localStorage.removeItem('drrekha_' + key);
+        }
+
+        function getDhakaDateInputValue() {
+            const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Dhaka', year: 'numeric', month: '2-digit', day: '2-digit'
+            }).formatToParts(new Date());
+            const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
+            return `${p.year}-${p.month}-${p.day}`;
+        }
+
+        function isAdActive(ad) {
+            return !!ad && ad.enabled !== false && (!ad.expiry || ad.expiry >= getDhakaDateInputValue());
+        }
+
+        function activeAds() { return managedAds.filter(isAdActive); }
+
+        function cachedBlobUrl(cacheKey, blob) {
+            if (objectUrlCache.has(cacheKey)) return objectUrlCache.get(cacheKey);
+            const url = URL.createObjectURL(blob);
+            objectUrlCache.set(cacheKey, url);
+            return url;
+        }
+
+        function getRecordSrc(record, cacheKey) {
+            if (!record) return '';
+            if (record.blob instanceof Blob) return cachedBlobUrl(cacheKey, record.blob);
+            return typeof record.url === 'string' ? record.url : '';
+        }
+
+        function setImageSource(img, src) {
+            if (!img) return;
+            if (!src) { img.removeAttribute('src'); return; }
+            // Keep ordinary browser preview available even when a remote host does not send CORS headers.
+            // html2canvas will separately attempt a CORS-safe image request during export.
+            img.removeAttribute('crossorigin');
+            img.src = src;
+        }
+
+        function setManagerStatus(id, message, isError = false) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.textContent = message;
+            el.style.color = isError ? '#fca5a5' : '#86efac';
+        }
+
+        // ==================== Advertisement management ====================
+        async function saveAds() {
+            await writeStored('ads', managedAds);
+            await writeStored('currentAdId', currentAdId);
+        }
+
+        function getCurrentAd() { return managedAds.find(ad => ad.id === currentAdId && isAdActive(ad)) || null; }
+
+        function updateCardAdvertisement() {
+            const ad = getCurrentAd() || activeAds()[0] || null;
+            if (!ad) {
+                adImgDisp.removeAttribute('src');
+                adImgDisp.alt = 'চালু বিজ্ঞাপন নেই';
+                renderAdDropdown();
+                return;
+            }
+            if (currentAdId !== ad.id) currentAdId = ad.id;
+            const src = getRecordSrc(ad, 'ad-' + ad.id);
+            setImageSource(adImgDisp, src);
+            adImgDisp.alt = ad.name || 'বিজ্ঞাপন';
+            renderAdDropdown();
+        }
+
+        function renderAdDropdown() {
+            const select = adCycleSelect;
+            if (!select) return;
+            const active = activeAds();
+            select.replaceChildren();
+            if (!active.length) {
+                const option = document.createElement('option');
+                option.value = '';
+                option.textContent = 'কোনো চালু বিজ্ঞাপন নেই';
+                select.appendChild(option);
+                select.disabled = true;
+                return;
+            }
+            select.disabled = false;
+            active.forEach(ad => {
+                const option = document.createElement('option');
+                option.value = ad.id;
+                option.textContent = ad.name + (ad.expiry ? ' · মেয়াদ ' + ad.expiry : '');
+                select.appendChild(option);
+            });
+            if (!active.some(ad => ad.id === currentAdId)) currentAdId = active[0].id;
+            select.value = currentAdId;
+        }
+
+        async function changeSelectedAd(adId) {
+            const ad = managedAds.find(item => item.id === adId && isAdActive(item));
+            if (!ad) return;
+            currentAdId = ad.id;
+            try { await writeStored('currentAdId', currentAdId); } catch (err) { console.warn(err); }
+            updateCardAdvertisement();
+        }
+
+        function createAdCardElement(ad) {
+            const card = document.createElement('article');
+            card.className = 'ad-manager-card';
+
+            const img = document.createElement('img');
+            img.alt = ad.name || 'বিজ্ঞাপন';
+            const src = getRecordSrc(ad, 'ad-' + ad.id);
+            setImageSource(img, src);
+            img.onerror = () => { img.alt = 'ছবি লোড করা যায়নি'; };
+            card.appendChild(img);
+
+            const name = document.createElement('div');
+            name.className = 'ad-name';
+            name.textContent = ad.name || 'নামহীন বিজ্ঞাপন';
+            card.appendChild(name);
+
+            const desc = document.createElement('div');
+            desc.className = 'ad-desc';
+            desc.textContent = ad.desc || 'বিবরণ দেওয়া হয়নি';
+            card.appendChild(desc);
+
+            const url = document.createElement('div');
+            url.className = 'ad-url';
+            url.textContent = ad.blob instanceof Blob ? (ad.fileName || 'কম্পিউটার থেকে আপলোড করা ছবি') : (ad.url || '');
+            card.appendChild(url);
+
+            const statusRow = document.createElement('div');
+            statusRow.className = 'ad-card-row';
+            const toggleLabel = document.createElement('label');
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = ad.enabled !== false;
+            checkbox.addEventListener('change', async () => {
+                ad.enabled = checkbox.checked;
+                try {
+                    await saveAds();
+                    if (!getCurrentAd()) currentAdId = activeAds()[0]?.id || null;
+                    await writeStored('currentAdId', currentAdId);
+                    renderAdManager();
+                    updateCardAdvertisement();
+                    setManagerStatus('ad-manager-status', checkbox.checked ? 'বিজ্ঞাপন চালু করা হয়েছে।' : 'বিজ্ঞাপন বন্ধ করা হয়েছে।');
+                } catch (err) { setManagerStatus('ad-manager-status', 'সংরক্ষণ করা যায়নি: ' + err.message, true); }
+            });
+            toggleLabel.append(checkbox, document.createTextNode(' চালু রাখুন'));
+            const status = document.createElement('span');
+            const activeNow = isAdActive(ad);
+            status.style.fontSize = '10px';
+            status.style.color = activeNow ? '#86efac' : '#fca5a5';
+            status.textContent = ad.enabled === false ? 'বন্ধ' : (ad.expiry && ad.expiry < getDhakaDateInputValue() ? 'মেয়াদ শেষ' : 'চালু');
+            statusRow.append(toggleLabel, status);
+            card.appendChild(statusRow);
+
+            const expiryLabel = document.createElement('label');
+            expiryLabel.className = 'field-label';
+            expiryLabel.textContent = 'মেয়াদ শেষের তারিখ';
+            card.appendChild(expiryLabel);
+            const expiry = document.createElement('input');
+            expiry.type = 'date';
+            expiry.value = ad.expiry || '';
+            expiry.addEventListener('change', async () => {
+                ad.expiry = expiry.value;
+                try {
+                    await saveAds();
+                    if (!getCurrentAd()) currentAdId = activeAds()[0]?.id || null;
+                    await writeStored('currentAdId', currentAdId);
+                    renderAdManager();
+                    updateCardAdvertisement();
+                    setManagerStatus('ad-manager-status', 'বিজ্ঞাপনের মেয়াদ সংরক্ষণ করা হয়েছে।');
+                } catch (err) { setManagerStatus('ad-manager-status', 'মেয়াদ সংরক্ষণ করা যায়নি: ' + err.message, true); }
+            });
+            card.appendChild(expiry);
+
+            const actions = document.createElement('div');
+            actions.className = 'ad-card-actions';
+            const selectButton = document.createElement('button');
+            selectButton.type = 'button';
+            selectButton.textContent = 'ফটোকার্ডে দেখান';
+            selectButton.disabled = !activeNow;
+            selectButton.addEventListener('click', async () => {
+                await changeSelectedAd(ad.id);
+                switchMainTab('photocard');
+            });
+            const deleteButton = document.createElement('button');
+            deleteButton.type = 'button';
+            deleteButton.className = 'delete';
+            deleteButton.textContent = 'মুছুন';
+            deleteButton.setAttribute('aria-label', (ad.name || 'বিজ্ঞাপন') + ' মুছুন');
+            deleteButton.addEventListener('click', () => deleteAd(ad.id));
+            actions.append(selectButton, deleteButton);
+            card.appendChild(actions);
+            return card;
+        }
+
+        function renderAdManager() {
+            const container = document.getElementById('managed-ad-list');
+            const count = document.getElementById('ad-manager-count');
+            if (!container) return;
+            container.replaceChildren();
+            if (!managedAds.length) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-manager';
+                empty.textContent = 'এখনো কোনো বিজ্ঞাপন যুক্ত করা হয়নি। উপরের ফরম থেকে ছবি আপলোড অথবা লিংক যুক্ত করুন।';
+                container.appendChild(empty);
+            } else {
+                managedAds.forEach(ad => container.appendChild(createAdCardElement(ad)));
+            }
+            if (count) count.textContent = `${activeAds().length}টি চালু / মোট ${managedAds.length}টি`;
+        }
+
+        async function addAdvertisement() {
+            const nameInput = document.getElementById('new-ad-name');
+            const descInput = document.getElementById('new-ad-desc');
+            const fileInput = document.getElementById('new-ad-file');
+            const urlInput = document.getElementById('new-ad-url');
+            const expiryInput = document.getElementById('new-ad-expiry');
+            const name = nameInput.value.trim();
+            const desc = descInput.value.trim();
+            const file = fileInput.files && fileInput.files[0];
+            const url = urlInput.value.trim();
+
+            if (!name) { setManagerStatus('ad-manager-status', 'বিজ্ঞাপনের নাম লিখুন।', true); nameInput.focus(); return; }
+            if (!file && !url) { setManagerStatus('ad-manager-status', 'কম্পিউটার থেকে ছবি আপলোড করুন অথবা ছবির URL দিন।', true); return; }
+            if (file && !file.type.startsWith('image/')) { setManagerStatus('ad-manager-status', 'নির্বাচিত ফাইলটি ছবি নয়।', true); return; }
+            if (url && !file) {
+                try {
+                    const parsed = new URL(url);
+                    if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('invalid');
+                } catch (_) { setManagerStatus('ad-manager-status', 'সঠিক http/https ছবির URL দিন।', true); return; }
+            }
+            const ad = {
+                id: 'ad-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+                name, desc,
+                enabled: true,
+                expiry: expiryInput.value || '',
+                createdAt: new Date().toISOString()
+            };
+            if (file) {
+                ad.blob = file;
+                ad.fileName = file.name;
+                ad.mimeType = file.type;
+            } else {
+                ad.url = url;
+            }
+            managedAds.push(ad);
+            currentAdId = ad.id;
+            try {
+                await saveAds();
+                renderAdManager();
+                updateCardAdvertisement();
+                nameInput.value = '';
+                descInput.value = '';
+                fileInput.value = '';
+                urlInput.value = '';
+                expiryInput.value = '';
+                setManagerStatus('ad-manager-status', 'বিজ্ঞাপন সংরক্ষণ হয়েছে এবং ফটোকার্ডের রোটেশনে যুক্ত হয়েছে।');
+            } catch (err) {
+                managedAds = managedAds.filter(item => item.id !== ad.id);
+                currentAdId = activeAds()[0]?.id || null;
+                setManagerStatus('ad-manager-status', 'বিজ্ঞাপন সংরক্ষণ করা যায়নি: ' + err.message, true);
+            }
+        }
+
+        async function deleteAd(adId) {
+            const ad = managedAds.find(item => item.id === adId);
+            if (!ad) return;
+            if (!confirm(`“${ad.name}” বিজ্ঞাপনটি মুছে ফেলবেন?`)) return;
+            managedAds = managedAds.filter(item => item.id !== adId);
+            if (objectUrlCache.has('ad-' + adId)) {
+                URL.revokeObjectURL(objectUrlCache.get('ad-' + adId));
+                objectUrlCache.delete('ad-' + adId);
+            }
+            if (currentAdId === adId) currentAdId = activeAds()[0]?.id || null;
+            try {
+                await saveAds();
+                renderAdManager();
+                updateCardAdvertisement();
+                setManagerStatus('ad-manager-status', 'বিজ্ঞাপনটি মুছে ফেলা হয়েছে।');
+            } catch (err) { setManagerStatus('ad-manager-status', 'মুছে ফেলার পরিবর্তন সংরক্ষণ করা যায়নি: ' + err.message, true); }
+        }
+
+        async function restoreDefaultAds() {
+            if (!confirm('বর্তমান বিজ্ঞাপন তালিকার পরিবর্তে ডিফল্ট ৩টি বিজ্ঞাপন ফিরিয়ে আনবেন?')) return;
+            managedAds = DEFAULT_ADS.map(item => ({ ...item }));
+            currentAdId = managedAds[0].id;
+            try {
+                await saveAds();
+                renderAdManager();
+                updateCardAdvertisement();
+                setManagerStatus('ad-manager-status', 'ডিফল্ট ৩টি বিজ্ঞাপন ফিরিয়ে আনা হয়েছে।');
+            } catch (err) { setManagerStatus('ad-manager-status', 'ডিফল্ট বিজ্ঞাপন সংরক্ষণ করা যায়নি: ' + err.message, true); }
+        }
+
+        async function rotateToNextAd() {
+            const active = activeAds();
+            if (!active.length) {
+                setManagerStatus('ad-manager-status', 'কোনো চালু বিজ্ঞাপন নেই। বিজ্ঞাপন ম্যানেজার থেকে একটি চালু করুন।', true);
+                return;
+            }
+            const currentIndex = active.findIndex(ad => ad.id === currentAdId);
+            currentAdId = active[(currentIndex + 1) % active.length].id;
+            try { await writeStored('currentAdId', currentAdId); } catch (err) { console.warn(err); }
+            updateCardAdvertisement();
+            setManagerStatus('ad-manager-status', 'পরবর্তী বিজ্ঞাপন নির্বাচিত: ' + (getCurrentAd()?.name || ''));
+        }
+
+        async function generateNextCard() {
+            const active = activeAds();
+            if (!active.length) {
+                setManagerStatus('ad-manager-status', 'ফটোকার্ডে দেখানোর মতো কোনো চালু বিজ্ঞাপন নেই।', true);
+                return;
+            }
+            if (firstCardCreated) {
+                await rotateToNextAd();
+            } else {
+                if (!getCurrentAd()) currentAdId = active[0].id;
+                firstCardCreated = true;
+                try { await writeStored('currentAdId', currentAdId); } catch (err) { console.warn(err); }
+                updateCardAdvertisement();
+                setManagerStatus('ad-manager-status', 'নতুন ফটোকার্ড প্রস্তুত। বিজ্ঞাপন: ' + (getCurrentAd()?.name || ''));
+            }
+            switchMainTab('photocard');
+        }
+
+        adCycleSelect.addEventListener('change', (e) => changeSelectedAd(e.target.value));
+        document.getElementById('btn-add-ad').addEventListener('click', addAdvertisement);
+        document.getElementById('btn-restore-ads').addEventListener('click', restoreDefaultAds);
+        document.getElementById('btn-next-ad').addEventListener('click', generateNextCard);
+
+        // ==================== Brand logo and app icon management ====================
+        function applyBrandLogo(record) {
+            const src = getRecordSrc(record, 'brand-logo');
+            if (src) {
+                setImageSource(document.getElementById('brand-logo-disp'), src);
+                setImageSource(document.getElementById('brand-logo-preview'), src);
+            }
+        }
+
+        function applyAppIcon(record) {
+            const src = record ? getRecordSrc(record, 'app-icon') : DEFAULT_PHOTO_ICON;
+            const favicon = document.getElementById('app-favicon');
+            const touchIcon = document.getElementById('app-touch-icon');
+            const preview = document.getElementById('app-icon-preview');
+            if (favicon) favicon.href = src || DEFAULT_PHOTO_ICON;
+            if (touchIcon) touchIcon.href = src || DEFAULT_PHOTO_ICON;
+            if (preview) setImageSource(preview, src || DEFAULT_PHOTO_ICON);
+        }
+
+        async function saveBrandLogo() {
+            const file = document.getElementById('brand-logo-file').files[0];
+            const url = document.getElementById('brand-logo-url').value.trim();
+            let record;
+            if (file) {
+                if (!file.type.startsWith('image/')) { setManagerStatus('brand-logo-status', 'সঠিক ছবি ফাইল নির্বাচন করুন।', true); return; }
+                record = { blob: file, fileName: file.name, type: 'upload' };
+            } else {
+                try {
+                    const parsed = new URL(url);
+                    if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('invalid');
+                } catch (_) { setManagerStatus('brand-logo-status', 'সঠিক http/https লোগো URL দিন অথবা ছবি আপলোড করুন।', true); return; }
+                record = { url, type: 'url' };
+            }
+            try {
+                await writeStored('brandLogo', record);
+                applyBrandLogo(record);
+                if (file) document.getElementById('brand-logo-url').value = '';
+                document.getElementById('brand-logo-file').value = '';
+                setManagerStatus('brand-logo-status', 'ব্র্যান্ড লোগো সংরক্ষণ হয়েছে এবং ফটোকার্ডে প্রয়োগ করা হয়েছে।');
+            } catch (err) { setManagerStatus('brand-logo-status', 'লোগো সংরক্ষণ করা যায়নি: ' + err.message, true); }
+        }
+
+        async function resetBrandLogo() {
+            try {
+                await removeStored('brandLogo');
+                const record = { url: DEFAULT_LOGO_URL, type: 'url' };
+                document.getElementById('brand-logo-url').value = DEFAULT_LOGO_URL;
+                document.getElementById('brand-logo-file').value = '';
+                applyBrandLogo(record);
+                setManagerStatus('brand-logo-status', 'ডিফল্ট Drishti Rekha লোগো ফিরিয়ে আনা হয়েছে।');
+            } catch (err) { setManagerStatus('brand-logo-status', 'ডিফল্ট লোগো ফিরিয়ে আনা যায়নি: ' + err.message, true); }
+        }
+
+        async function saveAppIcon() {
+            const file = document.getElementById('app-icon-file').files[0];
+            const url = document.getElementById('app-icon-url').value.trim();
+            let record;
+            if (file) {
+                if (!file.type.startsWith('image/')) { setManagerStatus('app-icon-status', 'সঠিক ছবি ফাইল নির্বাচন করুন।', true); return; }
+                record = { blob: file, fileName: file.name, type: 'upload' };
+            } else if (url) {
+                try {
+                    const parsed = new URL(url);
+                    if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('invalid');
+                } catch (_) { setManagerStatus('app-icon-status', 'সঠিক http/https আইকন URL দিন অথবা ছবি আপলোড করুন।', true); return; }
+                record = { url, type: 'url' };
+            } else {
+                setManagerStatus('app-icon-status', 'আইকনের URL দিন অথবা ছবি আপলোড করুন। ডিফল্ট রাখতে “ডিফল্ট ফটো আইকন” চাপুন।', true);
+                return;
+            }
+            try {
+                await writeStored('appIcon', record);
+                applyAppIcon(record);
+                if (file) document.getElementById('app-icon-url').value = '';
+                document.getElementById('app-icon-file').value = '';
+                setManagerStatus('app-icon-status', 'অ্যাপ আইকন সংরক্ষণ হয়েছে। ব্রাউজার ট্যাবে পরিবর্তনটি দেখা যাবে।');
+            } catch (err) { setManagerStatus('app-icon-status', 'অ্যাপ আইকন সংরক্ষণ করা যায়নি: ' + err.message, true); }
+        }
+
+        async function resetAppIcon() {
+            try {
+                await removeStored('appIcon');
+                document.getElementById('app-icon-url').value = '';
+                document.getElementById('app-icon-file').value = '';
+                applyAppIcon(null);
+                setManagerStatus('app-icon-status', 'ডিফল্ট ফটো/ক্যামেরা আইকন ফিরিয়ে আনা হয়েছে।');
+            } catch (err) { setManagerStatus('app-icon-status', 'ডিফল্ট আইকন ফিরিয়ে আনা যায়নি: ' + err.message, true); }
+        }
+
+        document.getElementById('btn-save-logo').addEventListener('click', saveBrandLogo);
+        document.getElementById('btn-reset-logo').addEventListener('click', resetBrandLogo);
+        document.getElementById('btn-save-icon').addEventListener('click', saveAppIcon);
+        document.getElementById('btn-reset-icon').addEventListener('click', resetAppIcon);
+
+        // Live preview for selected local logo / icon files before saving.
+        document.getElementById('brand-logo-file').addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const previewUrl = URL.createObjectURL(file);
+                setImageSource(document.getElementById('brand-logo-preview'), previewUrl);
+                document.getElementById('brand-logo-url').value = '';
+            }
+        });
+        document.getElementById('app-icon-file').addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const previewUrl = URL.createObjectURL(file);
+                setImageSource(document.getElementById('app-icon-preview'), previewUrl);
+                document.getElementById('app-icon-url').value = '';
+            }
         });
 
-        // Download Action (Captures exact layout including Ad Banner)
-        downloadBtn.addEventListener('click', () => {
-            downloadBtn.textContent = "ডাউনলোড তৈরি হচ্ছে...";
-            downloadBtn.disabled = true;
+        // ==================== HD JPG export ====================
+        async function waitForCardImages() {
+            const images = Array.from(photocard.querySelectorAll('img')).filter(img => img.src);
+            await Promise.all(images.map(img => {
+                if (img.complete) return Promise.resolve();
+                return new Promise(resolve => {
+                    img.addEventListener('load', resolve, { once: true });
+                    img.addEventListener('error', resolve, { once: true });
+                    setTimeout(resolve, 8000);
+                });
+            }));
+        }
 
+        downloadBtn.addEventListener('click', async () => {
+            if (typeof html2canvas !== 'function') {
+                alert('HD ডাউনলোড লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।');
+                return;
+            }
+            downloadBtn.textContent = 'ডাউনলোড তৈরি হচ্ছে...';
+            downloadBtn.disabled = true;
             const hasAd = toggleAd.checked;
             const targetHeight = hasAd ? 1920 : 1642;
             const currentTransform = photocard.style.transform;
-            
-            photocard.style.transform = 'none';
-
-            html2canvas(photocard, {
-                width: 1920,
-                height: targetHeight,
-                scale: 1,
-                useCORS: true,
-                allowTaint: true,
-                backgroundColor: '#006D17'
-            }).then(canvas => {
+            try {
+                await waitForCardImages();
+                photocard.style.transform = 'none';
+                const canvas = await html2canvas(photocard, {
+                    width: 1920,
+                    height: targetHeight,
+                    scale: 1,
+                    useCORS: true,
+                    allowTaint: false,
+                    backgroundColor: '#006D17',
+                    imageTimeout: 15000
+                });
                 photocard.style.transform = currentTransform;
-                
+                const blob = await new Promise((resolve, reject) => {
+                    canvas.toBlob(result => result ? resolve(result) : reject(new Error('JPG তৈরি করা যায়নি')), 'image/jpeg', 0.98);
+                });
+                const objectUrl = URL.createObjectURL(blob);
                 const link = document.createElement('a');
                 link.download = `DrishtiRekha_Photocard_${Date.now()}.jpg`;
-                link.href = canvas.toDataURL('image/jpeg', 0.98);
+                link.href = objectUrl;
+                document.body.appendChild(link);
                 link.click();
-
-                downloadBtn.textContent = "ফটোকার্ড ডাউনলোড করুন (HD JPG)";
-                downloadBtn.disabled = false;
-            }).catch(err => {
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(objectUrl), 2000);
+            } catch (err) {
                 console.error(err);
-                alert('ফটোকার্ড জেনারেট করতে সমস্যা দেখা দিয়েছে!');
+                alert('ফটোকার্ড ডাউনলোড করা যায়নি। অনলাইন লোগো/বিজ্ঞাপনের ছবির সার্ভারে CORS অনুমতি না থাকলে সরাসরি ছবি আপলোড করে ব্যবহার করুন।');
+            } finally {
                 photocard.style.transform = currentTransform;
-                downloadBtn.textContent = "ফটোকার্ড ডাউনলোড করুন (HD JPG)";
+                downloadBtn.textContent = 'ফটোকার্ড ডাউনলোড করুন (HD JPG)';
                 downloadBtn.disabled = false;
-            });
+            }
         });
 
-        // Initial Initialization
+        // ==================== Startup ====================
+        async function initializeAssetManagers() {
+            let storageNotice = '';
+            try { await openAssetDB(); }
+            catch (err) {
+                console.warn('IndexedDB could not be opened; simple URL settings may still use localStorage.', err);
+                storageNotice = 'IndexedDB চালু করা যায়নি; ছবি আপলোডের স্থায়ী সংরক্ষণ সীমিত হতে পারে।';
+            }
+
+            try {
+                const savedAds = await readStored('ads');
+                if (Array.isArray(savedAds)) {
+                    managedAds = savedAds;
+                } else {
+                    managedAds = DEFAULT_ADS.map(item => ({ ...item }));
+                    await writeStored('ads', managedAds);
+                }
+                currentAdId = await readStored('currentAdId');
+                if (!activeAds().some(ad => ad.id === currentAdId)) currentAdId = activeAds()[0]?.id || null;
+                await writeStored('currentAdId', currentAdId);
+            } catch (err) {
+                console.error('Could not initialize ads', err);
+                managedAds = DEFAULT_ADS.map(item => ({ ...item }));
+                currentAdId = managedAds[0].id;
+                storageNotice = 'বিজ্ঞাপন তালিকা ডিফল্ট অবস্থায় চালু হয়েছে; সংরক্ষণ ব্যবস্থা পরীক্ষা করুন।';
+            }
+
+            try {
+                const logo = await readStored('brandLogo');
+                if (logo) {
+                    applyBrandLogo(logo);
+                    if (logo.url) document.getElementById('brand-logo-url').value = logo.url;
+                    else document.getElementById('brand-logo-url').value = '';
+                } else {
+                    applyBrandLogo({ url: DEFAULT_LOGO_URL, type: 'url' });
+                    document.getElementById('brand-logo-url').value = DEFAULT_LOGO_URL;
+                }
+                const icon = await readStored('appIcon');
+                applyAppIcon(icon || null);
+                if (icon && icon.url) document.getElementById('app-icon-url').value = icon.url;
+            } catch (err) {
+                console.warn('Could not initialize branding', err);
+                applyBrandLogo({ url: DEFAULT_LOGO_URL, type: 'url' });
+                applyAppIcon(null);
+                storageNotice = storageNotice || 'ব্র্যান্ড সেটিংস পড়া যায়নি; ডিফল্ট লোগো ও ফটো আইকন দেখানো হচ্ছে।';
+            }
+
+            renderAdManager();
+            updateCardAdvertisement();
+            if (storageNotice) setManagerStatus('ad-manager-status', storageNotice, true);
+        }
+
         setTodayDate();
         refreshCardLayout();
         updateHeadline();
+        initializeAssetManagers();
     </script>
 </body>
 </html>
