@@ -157,7 +157,7 @@
             z-index: 5;
         }
 
-        /* 5. Headline Box (Y: 1153px to 1488px = 335px Height) */
+        /* 5. Headline Box (Y: 1153px to 1488px = 335px Height) — Overlap-Free Reform */
         .headline-wrapper {
             position: absolute;
             top: 1153px;
@@ -168,7 +168,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 0 100px;
+            padding: 12px 100px;
             box-sizing: border-box;
             z-index: 10;
             overflow: hidden;
@@ -179,22 +179,31 @@
             font-size: 72px;
             font-weight: bold;
             text-align: center;
-            line-height: 1.25;
+            line-height: 1.32;
             width: 100%;
-            max-height: 315px;
+            max-height: 311px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
             overflow: hidden;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
         }
 
-        /* Multi-line headline containers */
+        /* Multi-line headline containers — Safe Layout Without Overlap */
         .headline-line {
             display: block;
             width: 100%;
             text-align: center;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            line-height: 1.32;
+            padding: 2px 0;
+            white-space: normal;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .headline-line:empty {
+            display: none;
         }
 
         /* 7. Comment Text (Y: 1488px to 1544px = 56px Height) */
@@ -430,7 +439,6 @@
             }
         }
 
-
         /* Main tool navigation and manager panels */
         .top-tabs {
             width: 100%;
@@ -612,7 +620,6 @@
             .manager-form-grid, .brand-manager-grid, .ad-manager-grid { grid-template-columns: 1fr; }
             .manager-page { padding: 12px; }
         }
-
 
         /* ==================== Newsroom Control Center Overview Section ==================== */
         .ov-page {
@@ -1297,7 +1304,6 @@
             .ov-news-actions { width: 100%; justify-content: flex-end; }
         }
 
-
         /* ==================== Multi-Page URL Router, Sidebar & Control Center Grid ==================== */
         .nr-shell {
             width: 100%;
@@ -1914,10 +1920,12 @@
                 <div class="slider-group">
                     <label>ফন্ট সাইজ:</label>
                     <input type="range" id="font-size" min="40" max="110" value="72">
+                    <span id="font-size-val" style="font-size:12px;color:#38bdf8;min-width:44px;text-align:right;">72px</span>
                 </div>
                 <div class="slider-group">
                     <label>সাইড মার্জিন (চাপানো):</label>
                     <input type="range" id="side-margin" min="60" max="450" value="100">
+                    <span id="side-margin-val" style="font-size:12px;color:#38bdf8;min-width:48px;text-align:right;">100px</span>
                 </div>
             </div>
 
@@ -2069,7 +2077,6 @@
         <p class="manager-note">ডিফল্ট ব্র্যান্ড লোগো: GitHub-এর dr-rekha-hd-logo.png। ডিফল্ট অ্যাপ / ফটো আইকন: cropped-icon.png। লোগো ও আইকন IndexedDB-তে এই ব্রাউজার/ডিভাইসে সংরক্ষিত থাকবে।</p>
     </section>
 
-
         </main>
     </div>
 
@@ -2159,7 +2166,8 @@
             const routeDisp = document.getElementById('nr-active-route-display');
             const titleDisp = document.getElementById('nr-active-page-title');
             if (routeDisp) routeDisp.textContent = normalized;
-            if (titleDisp) titleDisp.textContent = config.label;
+            const titleDispEl = titleDisp;
+            if (titleDispEl) titleDispEl.textContent = config.label;
             document.title = `দৃষ্টি রেখা - ${config.label} (${normalized})`;
 
             if (updateUrl) {
@@ -2175,7 +2183,10 @@
             }
 
             if (tabId === 'photocard') {
-                requestAnimationFrame(() => updateScale());
+                requestAnimationFrame(() => {
+                    updateScale();
+                    updateHeadline();
+                });
             }
             if (tabId === 'overview' && typeof renderOverviewDashboard === 'function') {
                 renderOverviewDashboard();
@@ -2202,7 +2213,7 @@
         });
         window.switchMainTab = switchMainTab;
 
-        // ==================== Safe-Card Sensitive Word Auto Apostrophe & Line Splitter ====================
+        // ==================== Safe-Card Sensitive Word Auto Apostrophe & Overlap-Free Line Splitter ====================
         const SENSITIVE_WORDS = ['হত্যা', 'খুন', 'ধর্ষণ', 'দুর্ঘটনা', 'গ্রেপ্তার', 'আত্মহত্যা', 'হামলা', 'সংঘর্ষ', 'গুলি', 'নিহত', 'আহত', 'মৃত্যু', 'লাশ', 'উদ্ধার', 'অপহরণ', 'চাঁদাবাজি', 'দুটো', 'ধৃত', 'লুট', 'সন্ত্রাস', 'বোমা'];
 
         function applySafeCardApostrophe(text) {
@@ -2233,48 +2244,119 @@
             return processed.trim() ? processed.trim().split(/\s+/) : [];
         }
 
+        // Balanced character-length split so line 1 and line 2 have equal visual width by default
+        function getBalancedSplitIndex(words) {
+            if (words.length <= 1) return words.length;
+            const totalChars = words.reduce((sum, w) => sum + w.length, 0) + (words.length - 1);
+            const target = totalChars / 2;
+            let bestIdx = 1;
+            let bestDiff = Infinity;
+            let running = 0;
+            for (let i = 1; i < words.length; i++) {
+                running += words[i - 1].length + (i > 1 ? 1 : 0);
+                const diff = Math.abs(running - target);
+                if (diff < bestDiff) {
+                    bestDiff = diff;
+                    bestIdx = i;
+                }
+            }
+            return bestIdx;
+        }
+
+        // Prevent horizontal clipping and vertical line overlap automatically
+        function autoFitHeadlineNoOverlap(baseFontSize, margin) {
+            const wrapper = document.querySelector('.headline-wrapper');
+            const textDisp = document.getElementById('card-headline-disp');
+            if (!wrapper || !textDisp) return baseFontSize;
+
+            const availableWidth = Math.max(400, 1920 - (margin * 2));
+            const maxBoxHeight = 308;
+            let currentSize = baseFontSize;
+            const minSize = 36;
+
+            textDisp.style.fontSize = `${currentSize}px`;
+            textDisp.style.lineHeight = '1.32';
+
+            const lines = [cardLine1, cardLine2].filter(el => el && el.textContent.trim().length > 0);
+            if (!lines.length) return currentSize;
+
+            // Step 1: Ensure neither line wraps onto an unintended extra line or exceeds width
+            while (currentSize > minSize) {
+                textDisp.style.fontSize = `${currentSize}px`;
+                const singleLineHeightLimit = currentSize * 1.65;
+                const anyWrappedOrOverflow = lines.some(lineEl => {
+                    return lineEl.scrollWidth > availableWidth + 2 || lineEl.offsetHeight > singleLineHeightLimit;
+                });
+                const totalHeightOverflow = textDisp.scrollHeight > maxBoxHeight;
+                if (!anyWrappedOrOverflow && !totalHeightOverflow) {
+                    break;
+                }
+                currentSize -= 2;
+            }
+
+            return currentSize;
+        }
+
         function updateHeadline() {
             const rawText = headlineInput.value;
             const words = getHeadlineWords(rawText);
             const totalWords = words.length;
 
-            let mid = Math.ceil(totalWords / 2) + manualSplitOffset;
-            if (mid < 1) mid = 1;
-            if (mid >= totalWords && totalWords > 1) mid = totalWords - 1;
+            const baseMid = getBalancedSplitIndex(words);
+            const minSplit = totalWords > 1 ? 1 : 0;
+            const maxSplit = totalWords > 1 ? totalWords - 1 : totalWords;
+
+            let mid = baseMid + manualSplitOffset;
+            if (mid < minSplit) {
+                mid = minSplit;
+                manualSplitOffset = mid - baseMid;
+            }
+            if (mid > maxSplit) {
+                mid = maxSplit;
+                manualSplitOffset = mid - baseMid;
+            }
 
             let line1Words = words.slice(0, mid);
             let line2Words = words.slice(mid);
 
-            if (line2Words.length === 0 && totalWords > 1) {
+            if (totalWords === 1) {
+                line1Words = words;
+                line2Words = [];
+            } else if (line2Words.length === 0 && totalWords > 1) {
                 line2Words = [line1Words.pop()];
             }
 
             cardLine1.textContent = line1Words.join(' ');
             cardLine2.textContent = line2Words.join(' ');
 
+            const activeLines = (line1Words.length > 0 ? 1 : 0) + (line2Words.length > 0 ? 1 : 0);
             const stats = document.getElementById('headline-stats');
-            if (stats) stats.textContent = `শব্দ: ${totalWords}টি • লাইন: ২টি`;
+            if (stats) stats.textContent = `শব্দ: ${toBanglaNum(totalWords)}টি • লাইন: ${toBanglaNum(activeLines)}টি`;
 
             const info = document.getElementById('line-word-count-info');
-            if (info) info.textContent = `১ম লাইনে: ${line1Words.length}টি • ২য় লাইনে: ${line2Words.length}টি`;
+            if (info) info.textContent = `১ম লাইনে: ${toBanglaNum(line1Words.length)}টি • ২য় লাইনে: ${toBanglaNum(line2Words.length)}টি`;
 
             const fSize = Number(fontSizeInput.value);
             const margin = Number(sideMarginInput.value);
+            const fSizeValEl = document.getElementById('font-size-val');
+            const marginValEl = document.getElementById('side-margin-val');
+            if (fSizeValEl) fSizeValEl.textContent = `${fSize}px`;
+            if (marginValEl) marginValEl.textContent = `${margin}px`;
+
             const container = document.querySelector('.headline-wrapper');
             container.style.paddingLeft = `${margin}px`;
             container.style.paddingRight = `${margin}px`;
 
-            const textDisp = document.getElementById('card-headline-disp');
-            if (textDisp) textDisp.style.fontSize = `${fSize}px`;
+            autoFitHeadlineNoOverlap(fSize, margin);
         }
 
         document.getElementById('btn-word-down').addEventListener('click', () => {
-            manualSplitOffset++;
+            manualSplitOffset--;
             updateHeadline();
         });
 
         document.getElementById('btn-word-up').addEventListener('click', () => {
-            manualSplitOffset--;
+            manualSplitOffset++;
             updateHeadline();
         });
 
@@ -3152,7 +3234,6 @@
 
         // ==================== Startup ====================
         async function initializeAssetManagers() {
-            let storageNotice = '';
             try { await openAssetDB(); }
             catch (err) {
                 console.warn('IndexedDB could not be opened', err);
@@ -3219,6 +3300,9 @@
         refreshCardLayout();
         updateHeadline();
         initializeAssetManagers();
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => updateHeadline()).catch(() => {});
+        }
 
         // ==================== Newsroom Control Center Overview & Dropdown Logic ====================
         const OV_ARCHIVE_SEED = [
@@ -3341,11 +3425,9 @@
 
         function populateLatestNewsDropdown() {
             if (!latestNewsDropdown) return;
-            // Clear existing options except default
             while (latestNewsDropdown.options.length > 1) {
                 latestNewsDropdown.remove(1);
             }
-            // Take up to 20 latest posts
             const topPosts = ovState.posts.slice(0, 20);
             topPosts.forEach((post, index) => {
                 const opt = document.createElement('option');
