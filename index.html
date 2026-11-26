@@ -1862,7 +1862,7 @@
                     <!-- 7. Comments Extra Layer -->
                     <div class="comment-text-box" id="comment-box">বিস্তারিত কমেন্টে</div>
 
-                    <!-- 7. Social Media & Web Gradient Bar -->
+                    <!-- 7. Social & Website Bar -->
                     <div class="social-bar">
                         <div class="site-link">
                             <svg class="social-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
@@ -1892,38 +1892,6 @@
 
         <!-- Controls Right Panel -->
         <div class="controls-container">
-            <!-- Image Panel -->
-            <div class="panel-box">
-                <h3>১. ফিচার ছবি কাস্টমাইজেশন</h3>
-                <label class="upload-btn">
-                    📷 ডিভাইস থেকে নতুন ছবি সিলেক্ট করুন
-                    <input type="file" id="img-input" accept="image/*">
-                </label>
-
-                <div class="slider-group">
-                    <label>ছবি জুম (Scale):</label>
-                    <input type="range" id="img-scale" min="1" max="3" step="0.05" value="1">
-                    <button class="btn-action" id="reset-scale">রিসেট</button>
-                </div>
-                <div class="slider-group">
-                    <label>ডানে-বামে (Pan X):</label>
-                    <input type="range" id="img-pan-x" min="-600" max="600" step="5" value="0">
-                    <button class="btn-action" id="reset-pan-x">রিসেট</button>
-                </div>
-                <div class="slider-group">
-                    <label>উপরে-নিচে (Pan Y):</label>
-                    <input type="range" id="img-pan-y" min="-600" max="600" step="5" value="0">
-                    <button class="btn-action" id="reset-pan-y">রিসেট</button>
-                </div>
-            </div>
-
-            <!-- Date Panel -->
-            <div class="panel-box">
-                <h3>২. তারিখ অপশন</h3>
-                <input type="date" id="date-picker">
-                <button type="button" class="btn-today" id="btn-auto-date">চলতি তারিখ সেট করুন</button>
-            </div>
-
             <!-- Headline Panel -->
             <div class="panel-box">
                 <h3>৩. সংবাদ শিরোনাম ও লাইন বিন্যাস</h3>
@@ -1951,6 +1919,47 @@
                     <label>সাইড মার্জিন (চাপানো):</label>
                     <input type="range" id="side-margin" min="60" max="450" value="100">
                 </div>
+            </div>
+
+            <!-- Image Panel with Latest News Dropdown on Top -->
+            <div class="panel-box">
+                <h3>১. ফিচার ছবি কাস্টমাইজেশন</h3>
+                
+                <!-- Latest 10-20 Published News Dropdown -->
+                <div style="margin-bottom: 12px; background: #0f172a; padding: 10px; border-radius: 6px; border: 1px solid #334155;">
+                    <label for="latest-news-dropdown" style="color:#38bdf8; font-weight:700; margin-bottom: 6px;">ওয়েবসাইটে প্রকাশিত চলমান সর্বশেষ সংবাদ (সিলেক্ট করুন):</label>
+                    <select id="latest-news-dropdown" aria-label="সর্বশেষ সংবাদ নির্বাচন">
+                        <option value="">-- সাম্প্রতিক সংবাদ থেকে সিলেক্ট করুন --</option>
+                    </select>
+                </div>
+
+                <label class="upload-btn">
+                    📷 ডিভাইস থেকে নতুন ছবি সিলেক্ট করুন
+                    <input type="file" id="img-input" accept="image/*">
+                </label>
+
+                <div class="slider-group">
+                    <label>ছবি জুম (Scale):</label>
+                    <input type="range" id="img-scale" min="1" max="3" step="0.05" value="1">
+                    <button class="btn-action" id="reset-scale">রিসেট</button>
+                </div>
+                <div class="slider-group">
+                    <label>ডানে-বামে (Pan X):</label>
+                    <input type="range" id="img-pan-x" min="-600" max="600" step="5" value="0">
+                    <button class="btn-action" id="reset-pan-x">রিসেট</button>
+                </div>
+                <div class="slider-group">
+                    <label>উপরে-নিচে (Pan Y):</label>
+                    <input type="range" id="img-pan-y" min="-600" max="600" step="5" value="0">
+                    <button class="btn-action" id="reset-pan-y">রিসেট</button>
+                </div>
+            </div>
+
+            <!-- Date Panel -->
+            <div class="panel-box">
+                <h3>২. তারিখ অপশন</h3>
+                <input type="date" id="date-picker">
+                <button type="button" class="btn-today" id="btn-auto-date">চলতি তারিখ সেট করুন</button>
             </div>
 
             <!-- Footer & Ad Options -->
@@ -2089,6 +2098,7 @@
         const adImgDisp = document.getElementById('ad-img-disp');
         const adCycleSelect = document.getElementById('ad-cycle-select');
         const downloadBtn = document.getElementById('download-btn');
+        const latestNewsDropdown = document.getElementById('latest-news-dropdown');
 
         // ==================== URL Page Router & Tabs ====================
         const ROUTE_MAP = {
@@ -2199,12 +2209,10 @@
             if (!text) return '';
             let words = text.trim().split(/\s+/);
             words = words.map(word => {
-                // Clean punctuation for check
                 let clean = word.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'«»]/g, '');
                 if (clean.length >= 2) {
                     for (let sens of SENSITIVE_WORDS) {
                         if (clean.includes(sens) && !word.includes("'")) {
-                            // Insert apostrophe after the first letter or before suffix
                             if (clean.length === 2) {
                                 return word.slice(0, 1) + "'" + word.slice(1);
                             } else {
@@ -2218,7 +2226,7 @@
             return words.join(' ');
         }
 
-        let manualSplitOffset = 0; // Offset from automatic balanced split (-2 to +2)
+        let manualSplitOffset = 0;
 
         function getHeadlineWords(rawText) {
             let processed = applySafeCardApostrophe(rawText || '');
@@ -2230,7 +2238,6 @@
             const words = getHeadlineWords(rawText);
             const totalWords = words.length;
 
-            // Balanced 2-line auto split with manual offset support
             let mid = Math.ceil(totalWords / 2) + manualSplitOffset;
             if (mid < 1) mid = 1;
             if (mid >= totalWords && totalWords > 1) mid = totalWords - 1;
@@ -2238,7 +2245,6 @@
             let line1Words = words.slice(0, mid);
             let line2Words = words.slice(mid);
 
-            // If line2 is empty and totalWords > 1, take last word back
             if (line2Words.length === 0 && totalWords > 1) {
                 line2Words = [line1Words.pop()];
             }
@@ -2246,7 +2252,6 @@
             cardLine1.textContent = line1Words.join(' ');
             cardLine2.textContent = line2Words.join(' ');
 
-            // UI feedback
             const stats = document.getElementById('headline-stats');
             if (stats) stats.textContent = `শব্দ: ${totalWords}টি • লাইন: ২টি`;
 
@@ -2279,7 +2284,7 @@
         });
 
         headlineInput.addEventListener('input', () => {
-            manualSplitOffset = 0; // Reset manual offset on major text change
+            manualSplitOffset = 0;
             updateHeadline();
         });
         fontSizeInput.addEventListener('input', updateHeadline);
@@ -2344,6 +2349,7 @@
             const reader = new FileReader();
             reader.onerror = () => alert('ছবিটি পড়া যায়নি। আবার চেষ্টা করুন।');
             reader.onload = (event) => {
+                featureImg.removeAttribute('crossorigin');
                 featureImg.src = event.target.result;
                 featureImg.style.display = 'block';
                 placeholderTxt.style.display = 'none';
@@ -2365,8 +2371,8 @@
         // ==================== IndexedDB persistent asset manager ====================
         const DB_NAME = 'drishtirekha_photocard_assets_v1';
         const DB_VERSION = 1;
-        const DEFAULT_LOGO_URL = 'https://github.com/dnbanglan/dr/blob/main/dr-rekha-hd-logo.png';
-        const DEFAULT_AD_URL = 'https://github.com/dnbanglan/dr/blob/main/mukti-clinic.jpg';
+        const DEFAULT_LOGO_URL = 'https://www.drishtirekha.com/wp-content/uploads/2026/11/dr-rekha-hd-logo.png';
+        const DEFAULT_AD_URL = 'https://www.drishtirekha.com/wp-content/uploads/2026/07/mukti-clinic.jpg';
         const DEFAULT_ADS = [
             { id: 'default-ad-01', name: 'বিজ্ঞাপন 01', desc: 'মুক্তি ক্লিনিক ও ডায়াগনস্টিক সেন্টার', url: DEFAULT_AD_URL, enabled: true, expiry: '' },
             { id: 'default-ad-02', name: 'বিজ্ঞাপন 02', desc: 'মুক্তি ক্লিনিক ও ডায়াগনস্টিক সেন্টার', url: DEFAULT_AD_URL, enabled: true, expiry: '' },
@@ -2896,7 +2902,7 @@
             }
         });
 
-        // ==================== HD JPG export (Exact Preview-to-Download Fidelity) ====================
+        // ==================== HD JPG export (Fixed & Robust Fidelity) ====================
         function waitForImageReady(img, label = 'ছবি') {
             return new Promise((resolve, reject) => {
                 if (!img || !img.src) {
@@ -3214,7 +3220,7 @@
         updateHeadline();
         initializeAssetManagers();
 
-        // ==================== Newsroom Control Center Overview Logic ====================
+        // ==================== Newsroom Control Center Overview & Dropdown Logic ====================
         const OV_ARCHIVE_SEED = [
             {
                 id: 37419,
@@ -3232,6 +3238,60 @@
                 author: 'সাধারণ সংবাদ ডেস্ক / মিডিয়া প্রতিনিধি',
                 title: 'হাতিবান্ধা ব্রিজে ট্রেন দুর্ঘটনা হতে বাঁধল ঘোড়া - আতঙ্কে যাত্রীরা',
                 thumb: 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=600&q=80',
+                url: 'https://www.drishtirekha.com'
+            },
+            {
+                id: 37413,
+                category: 'আন্তর্জাতিক',
+                date: '2026-11-25',
+                author: 'আন্তর্জাতিক ডেস্ক',
+                title: 'চীনের মহাকাশ অভিযানে ইতিহাস গড়লেন পাকিস্তানি নভোচারী',
+                thumb: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=600&q=80',
+                url: 'https://www.drishtirekha.com'
+            },
+            {
+                id: 37412,
+                category: 'উন্নয়ন ও অবকাঠামো',
+                date: '2026-11-25',
+                author: 'মোঃ সুমন মিয়া, নবাবগঞ্জ',
+                title: 'সড়ক ড্রেন ও ভারসাম্যপূর্ণ উন্নয়নে উদ্যোগী এমপি আবু আশফাকের',
+                thumb: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80',
+                url: 'https://www.drishtirekha.com'
+            },
+            {
+                id: 37411,
+                category: 'অর্থনীতি ও বাজার',
+                date: '2026-11-25',
+                author: 'সাধারণ সংবাদ ডেস্ক / মিডিয়া প্রতিনিধি',
+                title: 'পেট্রোল-ডিজেলের মূল্যবৃদ্ধির জের - এবার বাড়তে পারে বাসভাড়া',
+                thumb: 'https://images.unsplash.com/photo-1527018601619-a508a2be00cd?auto=format&fit=crop&w=600&q=80',
+                url: 'https://www.drishtirekha.com'
+            },
+            {
+                id: 37410,
+                category: 'আদালত ও আইন',
+                date: '2026-11-24',
+                author: 'রাজশাহী জেলা ব্যুরো প্রতিনিধি',
+                title: 'ছাত্রদল নেতাকে পিটিয়ে কারাবন্দি - ১৮ বছর পর প্যারোলে মুক্তি',
+                thumb: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80',
+                url: 'https://www.drishtirekha.com'
+            },
+            {
+                id: 37409,
+                category: 'খেলাধুলা',
+                date: '2026-11-24',
+                author: 'স্পোর্টস ডেস্ক',
+                title: 'ঢাকা জেলা ক্রীড়া সংস্থার কমিটিতে খন্দকার মাহমুদ আরশীন',
+                thumb: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=600&q=80',
+                url: 'https://www.drishtirekha.com'
+            },
+            {
+                id: 37408,
+                category: 'শিক্ষা ও প্রযুক্তি',
+                date: '2026-11-23',
+                author: 'টেক নিউজ',
+                title: 'কৃত্রিম বুদ্ধিমত্তা ব্যবহারে নতুন নীতিমালা প্রকাশ করল শিক্ষা মন্ত্রণালয়',
+                thumb: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80',
                 url: 'https://www.drishtirekha.com'
             }
         ];
@@ -3277,6 +3337,30 @@
             });
             try { localStorage.setItem('drrekha_ov_today_cards', JSON.stringify(ovState.todayCards.slice(0, 50))); } catch (_) {}
             renderOverviewKpis();
+        });
+
+        function populateLatestNewsDropdown() {
+            if (!latestNewsDropdown) return;
+            // Clear existing options except default
+            while (latestNewsDropdown.options.length > 1) {
+                latestNewsDropdown.remove(1);
+            }
+            // Take up to 20 latest posts
+            const topPosts = ovState.posts.slice(0, 20);
+            topPosts.forEach((post, index) => {
+                const opt = document.createElement('option');
+                opt.value = index;
+                opt.textContent = `[${post.category}] ${post.title} (${post.date})`;
+                latestNewsDropdown.appendChild(opt);
+            });
+        }
+
+        latestNewsDropdown?.addEventListener('change', async (e) => {
+            const index = Number(e.target.value);
+            if (isNaN(index) || index < 0) return;
+            const post = ovState.posts[index];
+            if (!post) return;
+            await ovLoadPostIntoPhotocard(post);
         });
 
         function renderOverviewKpis() {
@@ -3735,7 +3819,7 @@
         async function ovFetchLiveWordPressPosts(forceAutoGen = false) {
             const apiUrl = (document.getElementById('ov-wp-api-url')?.value || 'https://www.drishtirekha.com/wp-json/wp/v2/posts').trim();
             try {
-                const res = await fetch(`${apiUrl}?per_page=12&_embed=1`, { mode: 'cors' });
+                const res = await fetch(`${apiUrl}?per_page=20&_embed=1`, { mode: 'cors' });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const totalHeader = Number(res.headers.get('X-WP-Total'));
                 const data = await res.json();
@@ -3765,6 +3849,7 @@
             } catch (_) {
                 ovUpdateSyncStamp('সর্বশেষ আর্কাইভ পোস্ট ফটোকার্ডে অটো-জেনারেট সম্পন্ন');
             }
+            populateLatestNewsDropdown();
             if (ovState.posts && ovState.posts.length > 0) {
                 await ovAutoGenerateLatestPhotocard(ovState.posts[0], forceAutoGen);
             }
@@ -3802,6 +3887,7 @@
             }
         });
 
+        populateLatestNewsDropdown();
         if (ovState.posts && ovState.posts.length > 0) {
             ovAutoGenerateLatestPhotocard(ovState.posts[0], true);
         }
