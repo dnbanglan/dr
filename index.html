@@ -122,7 +122,7 @@
             font-size: 38px;
             font-weight: bold;
             z-index: 10;
-            background-color: rgba(0, 109, 23, 0.30); /* 30% green opacity */
+            background-color: rgba(0, 109, 23, 0.30);
             border-bottom: 3px solid #ffffff;
         }
 
@@ -136,13 +136,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 100; /* Top Layer */
+            z-index: 100;
             pointer-events: none;
         }
 
         .logo-container img {
             max-height: 131px;
-            transform: scale(2); /* 2x Larger scale */
+            transform: scale(2);
             transform-origin: center center;
         }
 
@@ -165,6 +165,7 @@
             width: 1920px;
             height: 335px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             padding: 0 100px;
@@ -182,11 +183,18 @@
             width: 100%;
             max-height: 315px;
             overflow: hidden;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
             word-wrap: break-word;
             overflow-wrap: break-word;
+        }
+
+        /* Multi-line headline containers */
+        .headline-line {
+            display: block;
+            width: 100%;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         /* 7. Comment Text (Y: 1488px to 1544px = 56px Height) */
@@ -857,23 +865,6 @@
             text-align: center;
             font-size: 12px;
             color: #94a3b8;
-        }
-        .ov-social-log-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .ov-social-log-item {
-            background: #0e1420;
-            border: 1px solid #243046;
-            border-radius: 8px;
-            padding: 10px 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            font-size: 12px;
         }
 
         /* Bottom 2-Column Workspace */
@@ -1862,7 +1853,10 @@
 
                     <!-- 5. Headline Layer -->
                     <div class="headline-wrapper">
-                        <div class="headline-text" id="card-headline-disp">এখানে সংবাদের শিরোনাম প্রদর্শিত হবে</div>
+                        <div class="headline-text" id="card-headline-disp">
+                            <span class="headline-line" id="card-line-1">এখানে সংবাদের</span>
+                            <span class="headline-line" id="card-line-2">শিরোনাম প্রদর্শিত হবে</span>
+                        </div>
                     </div>
 
                     <!-- 7. Comments Extra Layer -->
@@ -1932,8 +1926,22 @@
 
             <!-- Headline Panel -->
             <div class="panel-box">
-                <h3>৩. সংবাদ শিরোনাম</h3>
-                <textarea id="headline-input" placeholder="সংবাদ শিরোনাম লিখুন...">দৃষ্টি রেখা ডট কম-এ আপনাকে স্বাগতম</textarea>
+                <h3>৩. সংবাদ শিরোনাম ও লাইন বিন্যাস</h3>
+                <textarea id="headline-input" placeholder="সংবাদ শিরোনাম লিখুন...">ঢাকা জেলা ক্রীড়া সংস্থার কমিটিতে খন্দকার মাহমুদ আরশীন</textarea>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span id="headline-stats" style="font-size:12px; color:#38bdf8;">শব্দ: ৮টি • লাইন: ২টি</span>
+                    <button type="button" class="btn-action" id="btn-auto-reset-headline" style="color:#38bdf8;">অটো হেডলাইনে রিসেট</button>
+                </div>
+
+                <div style="background:#0f172a; padding:10px; border-radius:6px; border:1px solid #334155; margin-bottom:10px;">
+                    <label style="color:#fbbf24; font-weight:700; margin-bottom:6px;">শব্দ স্থানান্তর নিয়ন্ত্রণ (১ম ও ২য় লাইন):</label>
+                    <div style="display:flex; gap:8px; margin-bottom:8px;">
+                        <button type="button" class="btn-action" id="btn-word-down" style="flex:1; background:#1e293b; color:#38bdf8; padding:8px;" title="১ম লাইন থেকে শেষ শব্দ নিচে পাঠান">▼ শব্দ নিচে পাঠান</button>
+                        <button type="button" class="btn-action" id="btn-word-up" style="flex:1; background:#1e293b; color:#38bdf8; padding:8px;" title="২য় লাইন থেকে প্রথম শব্দ উপরে তুলুন">▲ শব্দ উপরে তুলুন</button>
+                    </div>
+                    <div style="font-size:11px; color:#94a3b8;" id="line-word-count-info">১ম লাইনে: ৪টি • ২য় লাইনে: ৪টি</div>
+                </div>
 
                 <div class="slider-group">
                     <label>ফন্ট সাইজ:</label>
@@ -2070,7 +2078,8 @@
         const cardDateDisp = document.getElementById('card-date-disp');
         const btnAutoDate = document.getElementById('btn-auto-date');
         const headlineInput = document.getElementById('headline-input');
-        const cardHeadlineDisp = document.getElementById('card-headline-disp');
+        const cardLine1 = document.getElementById('card-line-1');
+        const cardLine2 = document.getElementById('card-line-2');
         const fontSizeInput = document.getElementById('font-size');
         const sideMarginInput = document.getElementById('side-margin');
         const toggleComment = document.getElementById('toggle-comment');
@@ -2107,17 +2116,14 @@
         }
 
         function getInitialRouteFromUrl() {
-            // 1. Check URL hash (#/photocard, #/ads, #/brand, #/)
             if (window.location.hash && window.location.hash.length > 1) {
                 return normalizeRoutePath(window.location.hash);
             }
-            // 2. Check pathname if hosted on a server with rewrite rules (/photocard, /ads, /brand)
             const path = window.location.pathname || '/';
             if (path.endsWith('/photocard') || path.endsWith('/ads') || path.endsWith('/brand')) {
                 const seg = '/' + path.split('/').filter(Boolean).pop();
                 if (ROUTE_MAP[seg]) return seg;
             }
-            // 3. Default root '/' (Overview)
             return '/';
         }
 
@@ -2185,6 +2191,101 @@
             applyRoute(getInitialRouteFromUrl(), false);
         });
         window.switchMainTab = switchMainTab;
+
+        // ==================== Safe-Card Sensitive Word Auto Apostrophe & Line Splitter ====================
+        const SENSITIVE_WORDS = ['হত্যা', 'খুন', 'ধর্ষণ', 'দুর্ঘটনা', 'গ্রেপ্তার', 'আত্মহত্যা', 'হামলা', 'সংঘর্ষ', 'গুলি', 'নিহত', 'আহত', 'মৃত্যু', 'লাশ', 'উদ্ধার', 'অপহরণ', 'চাঁদাবাজি', 'দুটো', 'ধৃত', 'লুট', 'সন্ত্রাস', 'বোমা'];
+
+        function applySafeCardApostrophe(text) {
+            if (!text) return '';
+            let words = text.trim().split(/\s+/);
+            words = words.map(word => {
+                // Clean punctuation for check
+                let clean = word.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'«»]/g, '');
+                if (clean.length >= 2) {
+                    for (let sens of SENSITIVE_WORDS) {
+                        if (clean.includes(sens) && !word.includes("'")) {
+                            // Insert apostrophe after the first letter or before suffix
+                            if (clean.length === 2) {
+                                return word.slice(0, 1) + "'" + word.slice(1);
+                            } else {
+                                return word.replace(sens, sens.slice(0, 2) + "'" + sens.slice(2));
+                            }
+                        }
+                    }
+                }
+                return word;
+            });
+            return words.join(' ');
+        }
+
+        let manualSplitOffset = 0; // Offset from automatic balanced split (-2 to +2)
+
+        function getHeadlineWords(rawText) {
+            let processed = applySafeCardApostrophe(rawText || '');
+            return processed.trim() ? processed.trim().split(/\s+/) : [];
+        }
+
+        function updateHeadline() {
+            const rawText = headlineInput.value;
+            const words = getHeadlineWords(rawText);
+            const totalWords = words.length;
+
+            // Balanced 2-line auto split with manual offset support
+            let mid = Math.ceil(totalWords / 2) + manualSplitOffset;
+            if (mid < 1) mid = 1;
+            if (mid >= totalWords && totalWords > 1) mid = totalWords - 1;
+
+            let line1Words = words.slice(0, mid);
+            let line2Words = words.slice(mid);
+
+            // If line2 is empty and totalWords > 1, take last word back
+            if (line2Words.length === 0 && totalWords > 1) {
+                line2Words = [line1Words.pop()];
+            }
+
+            cardLine1.textContent = line1Words.join(' ');
+            cardLine2.textContent = line2Words.join(' ');
+
+            // UI feedback
+            const stats = document.getElementById('headline-stats');
+            if (stats) stats.textContent = `শব্দ: ${totalWords}টি • লাইন: ২টি`;
+
+            const info = document.getElementById('line-word-count-info');
+            if (info) info.textContent = `১ম লাইনে: ${line1Words.length}টি • ২য় লাইনে: ${line2Words.length}টি`;
+
+            const fSize = Number(fontSizeInput.value);
+            const margin = Number(sideMarginInput.value);
+            const container = document.querySelector('.headline-wrapper');
+            container.style.paddingLeft = `${margin}px`;
+            container.style.paddingRight = `${margin}px`;
+
+            const textDisp = document.getElementById('card-headline-disp');
+            if (textDisp) textDisp.style.fontSize = `${fSize}px`;
+        }
+
+        document.getElementById('btn-word-down').addEventListener('click', () => {
+            manualSplitOffset++;
+            updateHeadline();
+        });
+
+        document.getElementById('btn-word-up').addEventListener('click', () => {
+            manualSplitOffset--;
+            updateHeadline();
+        });
+
+        document.getElementById('btn-auto-reset-headline').addEventListener('click', () => {
+            manualSplitOffset = 0;
+            updateHeadline();
+        });
+
+        headlineInput.addEventListener('input', () => {
+            manualSplitOffset = 0; // Reset manual offset on major text change
+            updateHeadline();
+        });
+        fontSizeInput.addEventListener('input', updateHeadline);
+        sideMarginInput.addEventListener('input', updateHeadline);
+        toggleComment.addEventListener('change', (e) => { commentBox.style.display = e.target.checked ? 'flex' : 'none'; });
+        toggleAd.addEventListener('change', refreshCardLayout);
 
         // ==================== Photo-card layout and date ====================
         function refreshCardLayout() {
@@ -2260,22 +2361,6 @@
         document.getElementById('reset-scale').addEventListener('click', () => { imgScale.value = 1; applyImgTransform(); });
         document.getElementById('reset-pan-x').addEventListener('click', () => { imgPanX.value = 0; applyImgTransform(); });
         document.getElementById('reset-pan-y').addEventListener('click', () => { imgPanY.value = 0; applyImgTransform(); });
-
-        function updateHeadline() {
-            const text = headlineInput.value.trim();
-            const fSize = Number(fontSizeInput.value);
-            const margin = Number(sideMarginInput.value);
-            const container = document.querySelector('.headline-wrapper');
-            container.style.paddingLeft = `${margin}px`;
-            container.style.paddingRight = `${margin}px`;
-            cardHeadlineDisp.style.fontSize = `${fSize}px`;
-            cardHeadlineDisp.textContent = text;
-        }
-        headlineInput.addEventListener('input', updateHeadline);
-        fontSizeInput.addEventListener('input', updateHeadline);
-        sideMarginInput.addEventListener('input', updateHeadline);
-        toggleComment.addEventListener('change', (e) => { commentBox.style.display = e.target.checked ? 'flex' : 'none'; });
-        toggleAd.addEventListener('change', refreshCardLayout);
 
         // ==================== IndexedDB persistent asset manager ====================
         const DB_NAME = 'drishtirekha_photocard_assets_v1';
@@ -2380,8 +2465,6 @@
             return url;
         }
 
-        // GitHub's /blob/ URL serves an HTML preview page, not the image bytes.
-        // Convert it to raw.githubusercontent.com for the preview and HD export.
         function normalizeImageUrl(src) {
             if (typeof src !== 'string' || !src.trim()) return '';
             try {
@@ -2408,7 +2491,6 @@
         function setImageSource(img, src) {
             if (!img) return;
             if (!src) { img.removeAttribute('src'); return; }
-            // Use the actual image bytes endpoint for GitHub-hosted assets.
             img.removeAttribute('crossorigin');
             img.src = normalizeImageUrl(src);
         }
@@ -2797,7 +2879,6 @@
         document.getElementById('btn-save-icon').addEventListener('click', saveAppIcon);
         document.getElementById('btn-reset-icon').addEventListener('click', resetAppIcon);
 
-        // Live preview for selected local logo / icon files before saving.
         document.getElementById('brand-logo-file').addEventListener('change', (event) => {
             const file = event.target.files[0];
             if (file && file.type.startsWith('image/')) {
@@ -2815,7 +2896,7 @@
             }
         });
 
-        // ==================== HD JPG export (logo + ad safe capture) ====================
+        // ==================== HD JPG export (Exact Preview-to-Download Fidelity) ====================
         function waitForImageReady(img, label = 'ছবি') {
             return new Promise((resolve, reject) => {
                 if (!img || !img.src) {
@@ -2829,9 +2910,7 @@
                     }
                     try {
                         if (typeof img.decode === 'function') await img.decode();
-                    } catch (_) {
-                        // Some browsers reject decode() even though the image is already drawable.
-                    }
+                    } catch (_) {}
                     resolve(true);
                 };
                 if (img.complete) {
@@ -2858,8 +2937,6 @@
             }
         }
 
-        // Convert remote images into same-origin-safe Blob URLs before capture.
-        // This is especially important for GitHub: /blob/ HTML links are normalized to raw image URLs.
         async function prepareCardImagesForExport(hasAd) {
             const logo = document.getElementById('brand-logo-disp');
             const adImage = document.getElementById('ad-img-disp');
@@ -2880,7 +2957,6 @@
                     const normalizedSrc = normalizeImageUrl(item.img.currentSrc || item.img.src || originalAttr || '');
                     if (!normalizedSrc) throw new Error(item.label + ' ফটোকার্ডে সেট করা নেই।');
 
-                    // Keep the visual preview and export source aligned with the normalized URL.
                     if (item.img.src !== normalizedSrc) item.img.src = normalizedSrc;
                     await waitForImageReady(item.img, item.label);
 
@@ -2924,19 +3000,13 @@
             };
         }
 
-        // ==================== Preview-identical HD JPG export ====================
-        // The export uses a DOM clone of the exact visible photocard. No logo/ad layer
-        // is manually repainted, so its scale, crop, position and stacking remain identical.
         async function waitForCardFonts(doc = document) {
             try {
                 if (doc.fonts && doc.fonts.ready) await doc.fonts.ready;
-            } catch (_) {
-                // Use the browser's active fallback font if the font loading API is unavailable.
-            }
+            } catch (_) {}
         }
 
         function createPhotocardExportClone(targetHeight) {
-            // Keep the live preview untouched while building a full-size capture copy.
             const stage = document.createElement('div');
             stage.className = 'photocard-export-stage';
             stage.setAttribute('aria-hidden', 'true');
@@ -2963,8 +3033,6 @@
             clone.style.margin = '0';
             clone.style.opacity = '1';
 
-            // Use the exact source currently shown by the live preview (including
-            // temporary same-origin Blob URLs prepared for CORS-safe export).
             const liveImages = Array.from(photocard.querySelectorAll('img'));
             const copyImages = Array.from(clone.querySelectorAll('img'));
             copyImages.forEach((copyImage, index) => {
@@ -2997,7 +3065,7 @@
                 return;
             }
 
-            downloadBtn.textContent = 'প্রিভিউয়ের সঙ্গে মিলিয়ে HD JPG তৈরি হচ্ছে...';
+            downloadBtn.textContent = 'প্রিভিউয়ের সঙ্গে হুবহু HD JPG তৈরি হচ্ছে...';
             downloadBtn.disabled = true;
             const hasAd = toggleAd.checked;
             const targetHeight = hasAd ? 1920 : 1642;
@@ -3005,12 +3073,10 @@
             let exportStage = null;
 
             try {
-                // First make all required remote images safe for canvas export.
                 restoreImageSources = await prepareCardImagesForExport(hasAd);
                 await waitForCardFonts(document);
                 await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
-                // Capture an exact DOM copy rather than rebuilding any part of the design.
                 const capture = createPhotocardExportClone(targetHeight);
                 exportStage = capture.stage;
                 await ensureExportCloneImagesReady(capture.clone);
@@ -3053,8 +3119,6 @@
                     throw new Error('ফটোকার্ডের নির্ধারিত মাপ পাওয়া যায়নি। প্রত্যাশিত মাপ ১৯২০ × ' + targetHeight + ' পিক্সেল।');
                 }
 
-                // Logo and advertisement stay in their original DOM layers. This means
-                // the downloaded image follows the preview's exact CSS placement/order.
                 const blob = await new Promise((resolve, reject) => {
                     canvas.toBlob(result => result ? resolve(result) : reject(new Error('JPG তৈরি করা যায়নি।')), 'image/jpeg', 0.98);
                 });
@@ -3071,8 +3135,7 @@
             } catch (err) {
                 console.error('Photocard export error:', err);
                 alert('প্রিভিউয়ের মতো সম্পূর্ণ ফটোকার্ড ডাউনলোড করা যায়নি।\n\n' +
-                    (err && err.message ? err.message : 'ছবি তৈরি করতে সমস্যা হয়েছে।') +
-                    '\n\nলোগো, বিজ্ঞাপন ও ফিচার ছবির URL সচল আছে কি না দেখুন। অনলাইন ছবির CORS বাধা থাকলে একই ছবি কম্পিউটার থেকে আপলোড করে সংরক্ষণ করুন।');
+                    (err && err.message ? err.message : 'ছবি তৈরি করতে সমস্যা হয়েছে।'));
             } finally {
                 if (exportStage) exportStage.remove();
                 if (restoreImageSources) restoreImageSources();
@@ -3086,8 +3149,7 @@
             let storageNotice = '';
             try { await openAssetDB(); }
             catch (err) {
-                console.warn('IndexedDB could not be opened; simple URL settings may still use localStorage.', err);
-                storageNotice = 'IndexedDB চালু করা যায়নি; ছবি আপলোডের স্থায়ী সংরক্ষণ সীমিত হতে পারে।';
+                console.warn('IndexedDB could not be opened', err);
             }
 
             try {
@@ -3101,12 +3163,10 @@
                             ...def,
                             enabled: saved.enabled !== undefined ? saved.enabled : def.enabled,
                             expiry: saved.expiry || '',
-                            // Keep the names and target GitHub image from the updated built-in defaults.
                             name: def.name,
                             desc: def.desc,
                             url: def.url
                         };
-                        // The requested three defaults are URL-based banners, not old uploaded blobs.
                         delete merged.blob;
                         delete merged.fileName;
                         delete merged.mimeType;
@@ -3122,18 +3182,12 @@
                 if (!activeAds().some(ad => ad.id === currentAdId)) currentAdId = activeAds()[0]?.id || null;
                 await writeStored('currentAdId', currentAdId);
             } catch (err) {
-                console.error('Could not initialize ads', err);
                 managedAds = DEFAULT_ADS.map(item => ({ ...item }));
                 currentAdId = managedAds[0].id;
-                storageNotice = 'বিজ্ঞাপন তালিকা ডিফল্ট অবস্থায় চালু হয়েছে; সংরক্ষণ ব্যবস্থা পরীক্ষা করুন।';
             }
 
             try {
                 let logo = await readStored('brandLogo');
-                if (logo && logo.url === 'https://www.drishtirekha.com/wp-content/uploads/2026/11/dr-rekha-hd-logo.png') {
-                    logo = { url: DEFAULT_LOGO_URL, type: 'url' };
-                    await writeStored('brandLogo', logo);
-                }
                 if (logo) {
                     applyBrandLogo(logo);
                     if (logo.url) document.getElementById('brand-logo-url').value = logo.url;
@@ -3145,18 +3199,14 @@
                 const icon = await readStored('appIcon');
                 applyAppIcon(icon || null);
                 if (icon && icon.url) document.getElementById('app-icon-url').value = icon.url;
-                else if (icon) document.getElementById('app-icon-url').value = '';
                 else document.getElementById('app-icon-url').value = DEFAULT_PHOTO_ICON;
             } catch (err) {
-                console.warn('Could not initialize branding', err);
                 applyBrandLogo({ url: DEFAULT_LOGO_URL, type: 'url' });
                 applyAppIcon(null);
-                storageNotice = storageNotice || 'ব্র্যান্ড সেটিংস পড়া যায়নি; ডিফল্ট লোগো ও ফটো আইকন দেখানো হচ্ছে।';
             }
 
             renderAdManager();
             updateCardAdvertisement();
-            if (storageNotice) setManagerStatus('ad-manager-status', storageNotice, true);
         }
 
         setTodayDate();
@@ -3180,44 +3230,8 @@
                 category: 'দুর্ঘটনা ও সতর্কতা',
                 date: '2026-11-26',
                 author: 'সাধারণ সংবাদ ডেস্ক / মিডিয়া প্রতিনিধি',
-                title: 'হাতিবান্ধা ব্রিজে ট্রেন ধাক্কা হতে বাঁধল ঘোড়া - আতঙ্কে যাত্রীরা',
+                title: 'হাতিবান্ধা ব্রিজে ট্রেন দুর্ঘটনা হতে বাঁধল ঘোড়া - আতঙ্কে যাত্রীরা',
                 thumb: 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=600&q=80',
-                url: 'https://www.drishtirekha.com'
-            },
-            {
-                id: 37413,
-                category: 'আন্তর্জাতিক',
-                date: '2026-11-25',
-                author: 'আন্তর্জাতিক ডেস্ক',
-                title: 'চীনের মহাকাশ অভিযানে ইতিহাস গড়লেন পাকিস্তানি নভোচারী',
-                thumb: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=600&q=80',
-                url: 'https://www.drishtirekha.com'
-            },
-            {
-                id: 37412,
-                category: 'উন্নয়ন ও অবকাঠামো',
-                date: '2026-11-25',
-                author: 'মোঃ সুমন মিয়া, নবাবগঞ্জ',
-                title: 'সড়ক ড্রেন ও ভারসাম্যপূর্ণ উন্নয়নে উদ্যোগী এমপি আবু আশফাকের',
-                thumb: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80',
-                url: 'https://www.drishtirekha.com'
-            },
-            {
-                id: 37411,
-                category: 'অর্থনীতি ও বাজার',
-                date: '2026-11-25',
-                author: 'সাধারণ সংবাদ ডেস্ক / মিডিয়া প্রতিনিধি',
-                title: 'পেট্রোল-ডিজেলের মূল্যবৃদ্ধির জের - এবার বাড়তে পারে বাসভাড়া',
-                thumb: 'https://images.unsplash.com/photo-1527018601619-a508a2be00cd?auto=format&fit=crop&w=600&q=80',
-                url: 'https://www.drishtirekha.com'
-            },
-            {
-                id: 37410,
-                category: 'আদালত ও আইন',
-                date: '2026-11-24',
-                author: 'রাজশাহী জেলা ব্যুরো প্রতিনিধি',
-                title: 'ছাত্রদল নেতাকে পিটিয়ে কারাবন্দি - ১৮ বছর পর প্যারোলে মুক্তি',
-                thumb: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80',
                 url: 'https://www.drishtirekha.com'
             }
         ];
@@ -3229,14 +3243,13 @@
             totalArchiveCount: 6695,
             selectedDate: '',
             calYear: 2026,
-            calMonth: 10, // 0-indexed (10 = November)
+            calMonth: 10,
             todayCards: [],
             socialLogs: [],
             posts: [...OV_ARCHIVE_SEED],
             livePostsFetched: false
         };
 
-        // Load saved today's cards from localStorage if available
         try {
             const savedToday = JSON.parse(localStorage.getItem('drrekha_ov_today_cards') || '[]');
             if (Array.isArray(savedToday)) ovState.todayCards = savedToday;
@@ -3251,7 +3264,6 @@
             if (el) el.textContent = `✓ ${msg || 'রিয়েলটাইম লাইভ নিউজ ও ফিডব্যাক সম্পন্ন'} (${ovFormatTimeNow()})`;
         }
 
-        // Hook download button without modifying its existing behavior
         downloadBtn.addEventListener('click', () => {
             const titleText = (headlineInput.value || '').trim() || 'দৃষ্টি রেখা ফটোকার্ড';
             const dateVal = datePicker.value || getDhakaDateInputValue();
@@ -3289,7 +3301,6 @@
             if (elArchiveBadge) elArchiveBadge.textContent = totalCountStr;
             if (elFeedPill) elFeedPill.textContent = toBanglaNum(ovState.totalArchiveCount) + 'টি সংবাদ';
 
-            // Render active ad rotation strip
             const chipsBox = document.getElementById('ov-rotation-chips');
             if (chipsBox) {
                 chipsBox.replaceChildren();
@@ -3378,12 +3389,10 @@
             daysGrid.replaceChildren();
             const year = ovState.calYear;
             const month = ovState.calMonth;
-            const firstDay = new Date(year, month, 1).getDay(); // 0=Sun..6=Sat
-            // Saturday-first grid offset: Sat(6)->0, Sun(0)->1, Mon(1)->2 ... Fri(5)->6
+            const firstDay = new Date(year, month, 1).getDay();
             const startOffset = (firstDay + 1) % 7;
             const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-            // Count posts per date in this month
             const countsByDate = {};
             ovState.posts.forEach(p => {
                 if (p.date) countsByDate[p.date] = (countsByDate[p.date] || 0) + 1;
@@ -3400,7 +3409,6 @@
 
             for (let d = 1; d <= daysInMonth; d++) {
                 const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                // Show realistic archive density for days up to 26th in Nov 2026 or actual post counts
                 let count = countsByDate[iso] || 0;
                 if (!ovState.livePostsFetched && year === 2026 && month === 10 && d <= 26 && count === 0) {
                     count = ((d * 3) % 7) + 4;
@@ -3451,8 +3459,8 @@
         window.ovSwitchSubTab = ovSwitchSubTab;
 
         async function ovLoadPostIntoPhotocard(post) {
-            // Switch to photocard tab and populate headline, date, ad rotation & feature image
             headlineInput.value = post.title;
+            manualSplitOffset = 0;
             updateHeadline();
 
             if (post.date && /^\d{4}-\d{2}-\d{2}$/.test(post.date)) {
@@ -3519,6 +3527,7 @@
                     `;
                     row.querySelector('button').addEventListener('click', () => {
                         headlineInput.value = item.title;
+                        manualSplitOffset = 0;
                         updateHeadline();
                         switchMainTab('photocard');
                     });
@@ -3539,7 +3548,6 @@
             const totalPages = Math.max(1, Math.ceil(totalItems / ovState.perPage));
             if (ovState.page > totalPages) ovState.page = totalPages;
 
-            // Build items for current page (using fetched/seed posts and deterministic archive entries for deeper pages)
             const displayItems = [];
             const startIdx = (ovState.page - 1) * ovState.perPage;
             for (let i = 0; i < ovState.perPage; i++) {
@@ -3692,6 +3700,7 @@
 
             lastAutoAppliedPostId = post.id;
             headlineInput.value = post.title;
+            manualSplitOffset = 0;
             updateHeadline();
 
             if (post.date && /^\d{4}-\d{2}-\d{2}$/.test(post.date)) {
@@ -3756,7 +3765,6 @@
             } catch (_) {
                 ovUpdateSyncStamp('সর্বশেষ আর্কাইভ পোস্ট ফটোকার্ডে অটো-জেনারেট সম্পন্ন');
             }
-            // Always auto-populate the latest running post into the Photocard canvas
             if (ovState.posts && ovState.posts.length > 0) {
                 await ovAutoGenerateLatestPhotocard(ovState.posts[0], forceAutoGen);
             }
@@ -3794,14 +3802,12 @@
             }
         });
 
-        // Immediately auto-generate latest running post into Photocard on startup
         if (ovState.posts && ovState.posts.length > 0) {
             ovAutoGenerateLatestPhotocard(ovState.posts[0], true);
         }
         ovUpdateSyncStamp();
         renderOverviewDashboard();
         applyRoute(getInitialRouteFromUrl(), true);
-        // Fetch latest WordPress posts and instantly auto-update photocard with the freshest post
         ovFetchLiveWordPressPosts(true);
 
     </script>
